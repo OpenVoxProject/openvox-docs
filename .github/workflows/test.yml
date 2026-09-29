@@ -29,7 +29,7 @@ jobs:
         run: bundle exec rake rubocop
       - name: Run unit tests
         run: bundle exec rake spec
-      - name: Validate products.yml
+      - name: Validate products.yml and the docs layout
         run: bundle exec rake test:products_data
       - name: Validate code
         run: bundle exec jekyll build

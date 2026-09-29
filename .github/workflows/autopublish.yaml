@@ -25,6 +25,9 @@ on:
       - 'assets/**/*'
       - '_plugins/**/*'
       - '_release_highlights/**/*'
+      # Build code: the version assembly hook and the reference generators.
+      - 'lib/**/*'
+      - 'Rakefile'
 
   # Upstream release workflows send this after tagging so the generated
   # reference pages (built from the series refs in _data/products.yml), the
