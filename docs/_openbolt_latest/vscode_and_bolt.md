@@ -29,9 +29,8 @@ OpenBolt offers the following JSON schemas:
 | [YAML plans](writing_yaml_plans.html)                | [`bolt-yaml-plan.schema.json`](schemas/bolt-yaml-plan.schema.json) |
 
 If your settings still point at the `forgeapi.puppet.com` schemas from the Puppet
-Bolt documentation, replace them. Those describe Puppet Bolt, so they offer
-options OpenBolt has removed, such as the `pcp` transport, and lack ones it has
-added, such as the `choria` transport.
+Bolt documentation, replace them. Those describe Puppet Bolt, so they lack the
+options OpenBolt has added, such as the `choria` transport.
 
 ### Enabling schemas
 

@@ -82,6 +82,7 @@ under a `config` option. You can set the following options under `config`:
 - `jail`
 - `local`
 - `lxd`
+- `pcp`
 - `podman`
 - `remote`
 - `ssh`
