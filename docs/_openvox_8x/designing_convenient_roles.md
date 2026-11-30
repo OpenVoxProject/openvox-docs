@@ -54,9 +54,14 @@ data are usually clearer.
 
 ## Third approach: Nested roles
 
-Let roles include other roles:
+Let roles include other roles. This departs from the method's rule that a role only declares profile classes:
 
 ```puppet
+class role::server {
+  include profile::base
+  include profile::time
+}
+
 class role::webserver {
   # Parent role:
   include role::server
