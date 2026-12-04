@@ -9,7 +9,16 @@ title: "Writing external node classifiers"
 
 An external node classifier (ENC) is an arbitrary script or application which can tell Puppet which classes a node should have. It can replace or work in concert with the `node` definitions in the main site manifest (`site.pp`).
 
-Depending on the external data sources you use in your infrastructure, building an external node classifier can be a valuable way to extend Puppet.
+## When to use an ENC
+
+If you only need to give each node a role, [assign roles with Hiera](roles_and_profiles_example.html#assign-the-role-to-nodes). That keeps classification in your control repository.
+
+Use an ENC when:
+
+* The server must choose each node's [environment][], whatever environment the agent requests. Hiera and node definitions can't do this.
+* The classification data lives outside the control repository, for example in an inventory or provisioning system.
+
+Before you write an ENC, check whether a tool you already run includes one, as [Foreman](https://theforeman.org) does. A small site can use the [file-backed example](#example-a-file-backed-enc) on this page.
 
 ## What is an ENC?
 
@@ -37,11 +46,9 @@ When compiling a node's catalog, Puppet includes **all** of the following:
 
 ## Considerations and differences from node definitions
 
-[above]: #considerations-and-differences-from-node-definitions
-
 * The YAML returned by an ENC isn't an exact equivalent of a node definition in `site.pp` --- it can't declare individual resources, declare relationships, or do conditional logic.
   The only things an ENC can do are **declare classes, assign top-scope variables, and set an environment.** This means an ENC is most effective if you've done a good job of separating your configurations out into classes and modules.
-* In Puppet 3 and later, ENCs can set an [environment][] for a node,  overriding whatever environment the node requested. However, previous versions of Puppet use ENC-set and node-set environments inconsistently, with the ENC's used during catalog compilation and the node's used when downloading files.
+* An ENC can set an [environment][] for a node, overriding whatever environment the node requested.
 * Even if you aren't using node definitions, you can still use site.pp to do things like set global resource defaults.
 * Unlike regular node definitions, where a node can match a less specific definition if an exactly matching one isn't found (depending on Puppet's `strict_hostname_checking` setting), an ENC is called only once, with the node's full name.
 
@@ -64,7 +71,7 @@ To tell OpenVox Server to use an ENC, you need to set two [settings](./config_ab
 
 ## ENC output format
 
-ENCs must return either a [YAML](http://www.yaml.org) hash or nothing. This hash can contain `classes`, `parameters`, and `environment` keys, and must contain at least either `classes` or `parameters`. ENCs should exit with an exit code of 0 when functioning normally, and can exit with a non-zero exit code if you want Puppet to behave as though the requested node was not found.
+ENCs must return either a [YAML](http://www.yaml.org) hash or nothing. This hash can contain `classes`, `parameters`, and `environment` keys, and each one is optional. ENCs should exit with an exit code of 0 when functioning normally, and can exit with a non-zero exit code if you want Puppet to behave as though the requested node was not found.
 
 If an ENC returns nothing or exits with a non-zero exit code, the catalog compilation fails with a "could not find node" error, and the node is unable to retrieve configurations.
 
@@ -116,7 +123,7 @@ parameters:
 
 ### Environment
 
-If present, the value of `environment` must be a string representing the desired [environment][] for this node. In Puppet 3 and later, this is the only environment used by the node in its requests for catalogs and files. In Puppet 2.7 ENC-set environments are not reliable, [as noted above.][above]
+If present, the value of `environment` must be a string representing the desired [environment][] for this node. This is the only environment used by the node in its requests for catalogs and files. If the key is absent, the node stays in the environment its agent requested.
 
 ```yaml
 environment: production
@@ -144,3 +151,79 @@ parameters:
 environment: production
 ```
 
+## Example: a file-backed ENC
+
+This ENC classifies nodes from one YAML file on the server. It runs on the Ruby that the `openvox-agent` package installs, which every OpenVox Server host has.
+
+1. Save this script as `/usr/local/bin/openvox-enc` and make it executable:
+
+   ```ruby
+   #!/opt/puppetlabs/puppet/bin/ruby
+   # frozen_string_literal: true
+
+   # Classifies a node from the first matching entry in a YAML file.
+   # Usage: openvox-enc <certname>
+
+   require 'yaml'
+
+   data_file = ENV.fetch('ENC_DATA', '/etc/puppetlabs/puppet/enc.yaml')
+
+   begin
+     certname = ARGV.fetch(0) { raise ArgumentError, 'usage: openvox-enc <certname>' }
+
+     nodes = YAML.safe_load_file(data_file)
+     raise "#{data_file}: expected a mapping of certname patterns to classifications" unless nodes.is_a?(Hash)
+
+     _pattern, node = nodes.find { |pattern, _| File.fnmatch?(pattern.to_s, certname) }
+     puts YAML.dump(node || { 'classes' => [] })
+   rescue StandardError => e
+     # A failed ENC's stdout reaches the server log and the agent. Its stderr doesn't.
+     puts "openvox-enc: #{e.message}"
+     exit 1
+   end
+   ```
+
+   ```console
+   sudo chmod 0755 /usr/local/bin/openvox-enc
+   ```
+
+2. Create `/etc/puppetlabs/puppet/enc.yaml`. Each key is a certname or a shell glob, and each value follows the [ENC output format](#enc-output-format). The script returns the first entry that matches, so list a certname before any glob that also matches it. Quote a key that starts with `*`.
+
+   ```yaml
+   ---
+   time01.example.com:
+     classes:
+       - role::timeserver
+
+   web*.example.com:
+     classes:
+       - role::webserver
+     environment: staging
+
+   '*':
+     classes:
+       - role::base
+   ```
+
+   Keep the file outside your environments, because the ENC is what assigns a node to one. Without the final `'*'` entry, a node that matches nothing gets no classes.
+
+3. Run the script as the `puppet` user, which is how OpenVox Server runs it:
+
+   ```console
+   sudo -u puppet /usr/local/bin/openvox-enc web02.example.com
+   ```
+
+   ```yaml
+   ---
+   classes:
+   - role::webserver
+   environment: staging
+   ```
+
+   To test another data file, set the `ENC_DATA` environment variable to its path.
+
+4. Set `external_nodes` to `/usr/local/bin/openvox-enc` as described in [Connecting an ENC](#connecting-an-enc), then restart the `puppetserver` service.
+
+The script reads the data file on every compile, so an edit applies at the next agent run.
+
+If the file is missing or isn't valid YAML, every compile fails, and the server log and the agent's error give the reason. Agents apply their cached catalog until you fix the file, unless [`usecacheonfailure`](configuration.html#usecacheonfailure) is off, as it is for `puppet agent --test`.

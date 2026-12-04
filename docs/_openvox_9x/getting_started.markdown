@@ -198,6 +198,7 @@ From here, a few places to go deeper:
   from the `puppet/r10k` module to set up a webhook that triggers `r10k deploy environment` on every push.
 - **Expand your node inventory** — install agents on additional nodes and assign
   them classes in `manifests/site.pp` or through [node definitions](./lang_node_definitions.html).
-- **Classify nodes at scale** — use an [External Node Classifier](./nodes_external.html)
-  to assign classes from an external source instead of maintaining node definitions
-  in `manifests/site.pp`.
+- **Classify nodes at scale** — give each node a role and
+  [assign roles with Hiera](./roles_and_profiles_example.html#assign-the-role-to-nodes)
+  instead of maintaining node definitions in `manifests/site.pp`. If the assignment has to
+  come from an external source, use an [External Node Classifier](./nodes_external.html).
