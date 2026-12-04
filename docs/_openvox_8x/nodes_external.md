@@ -6,6 +6,8 @@ title: "Writing external node classifiers"
 [environment]: ./environments_about.html
 [node definition]: ./lang_node_definitions.html
 [main manifest]: ./dirs_manifest.html
+[base modulepath]: dirs_modulepath.html#the-base-modulepath
+[plain.rb]: https://github.com/OpenVoxProject/openvox/blob/main/lib/puppet/indirector/node/plain.rb
 
 An external node classifier (ENC) is an arbitrary script or application which can tell Puppet which classes a node should have. It can replace or work in concert with the `node` definitions in the main site manifest (`site.pp`).
 
@@ -25,6 +27,12 @@ Before you write an ENC, check whether a tool you already run includes one, as [
 An external node classifier is an executable that OpenVox Server or puppet apply can call; it doesn't have to be written in Ruby. Its only argument is the name of the node to be classified, and it returns a YAML document describing the node.
 
 Inside the ENC, you can reference any data source you want, including [PuppetDB](/openvoxdb/latest). But from Puppet's perspective, it just puts in a node name and gets back a hash of information.
+
+The node name is all an ENC receives: it can't see the node's facts or its trusted data, such as certificate extensions.
+
+To classify on trusted data, write a node terminus in Ruby instead. Start from [`plain.rb`][plain.rb], save it as `lib/puppet/indirector/node/<NAME>.rb` in a module in a global module directory (see [the base modulepath][base modulepath]), and set `node_terminus` to `<NAME>`.
+
+A terminus reads trusted data with `Puppet.lookup(:trusted_information)`. It receives facts only while a catalog compiles, not when the agent first requests its node, so don't choose an environment from facts.
 
 ENCs can co-exist with standard node definitions in `site.pp`, and the classes declared in each source are merged together.
 
