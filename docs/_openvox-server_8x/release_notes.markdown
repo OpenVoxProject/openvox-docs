@@ -233,7 +233,7 @@ ASN.1 content.
 
 ## OpenVox Server 8.12.1
 
-Released January 21, 2025.
+Released January 21, 2026.
 
 This is a bug-fix release of OpenVox Server, addressing a performance regression introduced in 8.12.0.
 
@@ -241,7 +241,7 @@ All bug fixes, new features and other changes are provided on the [project's Git
 
 ## OpenVox Server 8.12.0
 
-Released January 21, 2025.
+Released January 21, 2026.
 
 This is a major release of OpenVox Server. Java 11 support has been removed; Java 17 or 21 is now
 required. The build system has been significantly overhauled with new platform support (Amazon Linux 2,
@@ -252,7 +252,7 @@ All bug fixes, new features and other changes are provided on the [project's Git
 
 ## OpenVox Server 8.11.0
 
-Released August 24, 2024.
+Released August 24, 2025.
 
 This is a bug-fix and enhancement release of OpenVox Server.
 
@@ -260,7 +260,7 @@ All bug fixes, new features and other changes are provided on the [project's Git
 
 ## OpenVox Server 8.10.0
 
-Released July 31, 2024.
+Released July 31, 2025.
 
 This is an enhancement release of OpenVox Server, adding Java 21 support and security dependency updates.
 
@@ -268,7 +268,7 @@ All bug fixes, new features and other changes are provided on the [project's Git
 
 ## OpenVox Server 8.9.0
 
-Released July 19, 2024.
+Released July 19, 2025.
 
 This is the initial OpenVox Server release. It switches packaging to OpenVoxProject releases, replaces the `puppetserver-ca` gem with `openvoxserver-ca`, and removes the analytics/dropsonde integration.
 
