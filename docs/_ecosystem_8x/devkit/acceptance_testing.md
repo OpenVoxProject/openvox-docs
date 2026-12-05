@@ -43,11 +43,9 @@ If Docker reports an image platform mismatch, export `DOCKER_DEFAULT_PLATFORM=li
 </details>
 <!-- markdownlint-enable MD033 -->
 
-Second, you need a current Ruby.
-The Ruby that ships with macOS and some Linux distributions is too old, and using it makes `bundle install` fail with a confusing dependency error rather than a clear "your Ruby is too old" message.
-Apple has also [deprecated the system Ruby](https://developer.apple.com/documentation/macos-release-notes/macos-catalina-10_15-release-notes#Scripting-Language-Runtimes) and warns that a future macOS won't ship one at all, so you'll want your own Ruby regardless.
-Most people install and select Ruby with a version manager such as [rbenv](https://github.com/rbenv/rbenv), [rvm](https://rvm.io/), or [mise](https://mise.jdx.dev/).
-Install a 3.x Ruby, then run `ruby --version` in the module directory and confirm it reports 3.x before you go further; the [DevKit setup guide](setup.html) covers this in more detail.
+Second, you need Ruby 3.2 or later.
+The Ruby that ships with macOS and some Linux distributions is older, and using it makes `bundle install` fail with a confusing dependency error rather than a clear "your Ruby is too old" message.
+[Choosing a Ruby](setup.html#choosing-a-ruby) in the DevKit setup guide covers your options.
 
 Finally, you need the acceptance gems installed.
 They live in the `system_tests` [gem group](setup.html#gem-groups).
