@@ -84,13 +84,13 @@ For example, GitHub Actions could test, release, and publish on merges to a `rel
 
 It includes several rake tasks which can be used for building and publishing a module, either on the command line or in your own scripts.
 
-First add the `voxpupuli-release` Gem to your `Gemfile` and `bundle install` it.
+First add the `voxpupuli-release` Gem to your `Gemfile`, in the `release` [gem group](setup.html#gem-groups), and `bundle install` it.
 
 ```console
-gem 'voxpupuli-release', git: 'https://github.com/voxpupuli/voxpupuli-release-gem'
+group :release do
+  gem 'voxpupuli-release', git: 'https://github.com/voxpupuli/voxpupuli-release-gem'
+end
 ```
-
-Vox Pupuli modules keep it in the `release` [gem group](setup.html#gem-groups).
 
 Then add it to the top of your `Rakefile`:
 

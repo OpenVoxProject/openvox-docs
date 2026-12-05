@@ -101,10 +101,12 @@ The [`voxpupuli-test`](https://github.com/voxpupuli/voxpupuli-test) suite is the
 Adding it to your module will pull in most other testing gems and give you the framework we'll be discussing in the rest of the Dev Tooling guide.
 You will need to add it to four files (two of which we just went over) and two that you might need to create.
 
-Add the gem to your `Gemfile` and run `bundle install`:
+Add the gem to your `Gemfile`, in the `test` [gem group](#gem-groups), and run `bundle install`:
 
 ```ruby
-gem 'voxpupuli-test'
+group :test do
+  gem 'voxpupuli-test'
+end
 ```
 
 Then, at the top of your `Rakefile`, add:
