@@ -101,10 +101,12 @@ The [`voxpupuli-test`](https://github.com/voxpupuli/voxpupuli-test) suite is the
 Adding it to your module will pull in most other testing gems and give you the framework we'll be discussing in the rest of the Dev Tooling guide.
 You will need to add it to four files (two of which we just went over) and two that you might need to create.
 
-Add the gem to your `Gemfile` and run `bundle install`:
+Add the gem to your `Gemfile`, in the `test` [gem group](#gem-groups), and run `bundle install`:
 
 ```ruby
-gem 'voxpupuli-test'
+group :test do
+  gem 'voxpupuli-test'
+end
 ```
 
 Then, at the top of your `Rakefile`, add:
@@ -162,6 +164,40 @@ rake validate                                                                   
 rake validate:ruby                                                              # Validate all .rb files
 rake validate:strings                                                           # validate REFERENCE.md if it exists
 ```
+
+## Gem groups
+
+A `Gemfile` can sort gems into named groups so that you install only the ones a job needs:
+
+```ruby
+group :system_tests do
+  gem 'voxpupuli-acceptance'
+end
+```
+
+Vox Pupuli modules use four groups:
+
+| Group          | Gems                                           | Used for                                                                    |
+|----------------|------------------------------------------------|-----------------------------------------------------------------------------|
+| `test`         | `voxpupuli-test`, `puppet_metadata`, `openvox` | [Linting](linting.html), validation, and [unit tests](unit_testing.html)    |
+| `system_tests` | `voxpupuli-acceptance`                         | [Acceptance tests](acceptance_testing.html)                                 |
+| `release`      | `voxpupuli-release`                            | [Publishing](publishing.html)                                               |
+| `development`  | `guard-rake`, `overcommit`                     | Optional local tooling                                                      |
+
+`bundle install` installs every group.
+To skip some, name them in the `without` setting:
+
+```console
+bundle config set --local without 'development release'
+bundle install
+```
+
+The `--local` flag saves the setting to `.bundle/config` in the module, so it applies to every later `bundle install` there.
+Run `bundle config unset --local without` to go back to installing everything.
+In CI, the `BUNDLE_WITHOUT` environment variable does the same job, with the group names separated by colons.
+
+A module's `Rakefile` usually loads each group's rake tasks only if that group is installed.
+If a task such as `beaker` is missing from `bundle exec rake -T`, check that you haven't skipped its group.
 
 ## 🗂️ [advanced] Running multiple Ruby versions
 
