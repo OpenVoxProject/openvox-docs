@@ -86,7 +86,7 @@ It includes several rake tasks which can be used for building and publishing a m
 
 First add the `voxpupuli-release` Gem to your `Gemfile`, in the `release` [gem group](setup.html#gem-groups), and `bundle install` it.
 
-```console
+```ruby
 group :release do
   gem 'voxpupuli-release', git: 'https://github.com/voxpupuli/voxpupuli-release-gem'
 end
@@ -94,7 +94,7 @@ end
 
 Then add it to the top of your `Rakefile`:
 
-```console
+```ruby
 require 'voxpupuli-release'
 ```
 
