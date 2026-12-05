@@ -95,7 +95,7 @@ end
 Then add it to the top of your `Rakefile`:
 
 ```ruby
-require 'voxpupuli-release'
+require 'voxpupuli/release'
 ```
 
 Then you should set up your Forge API token.
