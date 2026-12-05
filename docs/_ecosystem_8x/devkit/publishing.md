@@ -90,6 +90,8 @@ First add the `voxpupuli-release` Gem to your `Gemfile` and `bundle install` it.
 gem 'voxpupuli-release', git: 'https://github.com/voxpupuli/voxpupuli-release-gem'
 ```
 
+Vox Pupuli modules keep it in the `release` [gem group](setup.html#gem-groups).
+
 Then add it to the top of your `Rakefile`:
 
 ```console

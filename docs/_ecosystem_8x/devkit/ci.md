@@ -21,7 +21,7 @@ If you use GitLab CI or another runner, see [Using VoxBox in CI](voxbox.html) in
 It checks out your repository, runs `bundle install`, and then calls the same rake tasks you run locally.
 That means your module needs the same three files that the rest of the DevKit relies on:
 
-1. A `Gemfile` with a `test` group containing `voxpupuli-test` and `puppet_metadata`, and an `openvox` gem line that reads its version from the environment.
+1. A `Gemfile` with a `test` [gem group](setup.html#gem-groups) containing `voxpupuli-test` and `puppet_metadata`, and an `openvox` gem line that reads its version from the environment.
    The workflow sets `OPENVOX_GEM_VERSION` in every unit job, one job per OpenVox major release that the `requirements` in your `metadata.json` allow, so each job installs the release it is testing.
 
    ```ruby

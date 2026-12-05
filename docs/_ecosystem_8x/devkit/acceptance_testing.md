@@ -50,16 +50,14 @@ Most people install and select Ruby with a version manager such as [rbenv](https
 Install a 3.x Ruby, then run `ruby --version` in the module directory and confirm it reports 3.x before you go further; the [DevKit setup guide](setup.html) covers this in more detail.
 
 Finally, you need the acceptance gems installed.
-A module's `Gemfile` sorts its gems into named groups so that, for example, continuous integration can install only what each job needs.
-The Beaker gems live in a group called `system_tests`, and some setups skip that group by default to keep installs lean.
-This command tells [Bundler](https://bundler.io/) to install everything _except_ the `development` and `release` groups, which keeps `system_tests` (and the regular `test` group) in place:
+They live in the `system_tests` [gem group](setup.html#gem-groups).
+This command installs every group except `development` and `release`:
 
 ```console
 bundle config set --local without 'development release'
 bundle install
 ```
 
-The `--local` flag writes that choice to `.bundle/config` inside the module, so you only have to set it once.
 If the whole `bundle` / `bundle exec` workflow is new to you, the [DevKit setup guide](setup.html) walks through it from the start.
 
 ## Setting up the framework

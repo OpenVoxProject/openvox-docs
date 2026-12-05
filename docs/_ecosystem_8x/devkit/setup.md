@@ -163,6 +163,40 @@ rake validate:ruby                                                              
 rake validate:strings                                                           # validate REFERENCE.md if it exists
 ```
 
+## Gem groups
+
+A `Gemfile` can sort gems into named groups so that you install only the ones a job needs:
+
+```ruby
+group :system_tests do
+  gem 'voxpupuli-acceptance'
+end
+```
+
+Vox Pupuli modules use four groups:
+
+| Group          | Gems                                           | Used for                                                                    |
+|----------------|------------------------------------------------|-----------------------------------------------------------------------------|
+| `test`         | `voxpupuli-test`, `puppet_metadata`, `openvox` | [Linting](linting.html), validation, and [unit tests](unit_testing.html)    |
+| `system_tests` | `voxpupuli-acceptance`                         | [Acceptance tests](acceptance_testing.html)                                 |
+| `release`      | `voxpupuli-release`                            | [Publishing](publishing.html)                                               |
+| `development`  | `guard-rake`, `overcommit`                     | Optional local tooling                                                      |
+
+`bundle install` installs every group.
+To skip some, name them in the `without` setting:
+
+```console
+bundle config set --local without 'development release'
+bundle install
+```
+
+The `--local` flag saves the setting to `.bundle/config` in the module, so it applies to every later `bundle install` there.
+Run `bundle config unset --local without` to go back to installing everything.
+In CI, the `BUNDLE_WITHOUT` environment variable does the same job, with the group names separated by colons.
+
+A module's `Rakefile` usually loads each group's rake tasks only if that group is installed.
+If a task such as `beaker` is missing from `bundle exec rake -T`, check that you haven't skipped its group.
+
 ## 🗂️ [advanced] Running multiple Ruby versions
 
 It is beyond the scope to describe how to set up and maintain multiple Ruby versions.

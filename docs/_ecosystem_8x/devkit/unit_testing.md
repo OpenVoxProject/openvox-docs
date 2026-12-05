@@ -51,7 +51,7 @@ This uses [`facterdb`](https://github.com/voxpupuli/facterdb) and [`rspec-puppet
 
 To run your unit tests, use `jig test unit`, which wraps `bundle exec rake spec`.
 Add `--parallel` to run `rake parallel_spec` instead, which spreads the examples across CPU cores.
-Either form needs the module's gems installed, so run `bundle install` first.
+Either form needs the `test` [gem group](setup.html#gem-groups) installed, so run `bundle install` first.
 
 If you'd like to constrain a test run to only a specific OS or OS release, you can do so with environment variables:
 
