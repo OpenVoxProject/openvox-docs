@@ -120,6 +120,9 @@ You can create relationships between two resources or groups of resources using 
 * `->` (ordering arrow; a hyphen and a greater-than sign) --- Applies the resource on the left before the resource on the right.
 * `~>` (notifying arrow; a tilde and a greater-than sign) --- Applies the resource on the left first. If the left-hand resource changes, the right-hand resource will [refresh][].
 
+> **Note**: When possible, use [relationship metaparameters](#syntax-relationship-metaparameters) rather than chaining arrows to order individual resources.
+> Metaparameters are more explicit and easier to maintain.
+
 ### Operands
 
 The chaining arrows accept the following kinds of operands on either side of the arrow:
@@ -190,7 +193,7 @@ Chained collectors can cause huge [dependency cycles](#dependency-cycles); be ca
 
 Although you can usually chain many resources or collectors together (`File['one'] -> File['two'] -> File['three']`),
 the chain can be broken if it includes a collector whose search expression doesn't match any resources.
-This is [Puppet bug PUP-1410](https://tickets.puppetlabs.com/browse/PUP-1410).
+This is [Puppet bug PUP-1410](https://puppet.atlassian.net/browse/PUP-1410).
 
 #### Implicit properties aren't searchable
 
@@ -299,7 +302,7 @@ If one of the resources in a relationship is never declared, **compilation fails
 
 ### Failed dependencies
 
-If Puppet fails to apply the prior resource in a relationship, it skips the subsequent resource and log the following messages:
+If Puppet fails to apply the prior resource in a relationship, it skips the subsequent resource and logs the following messages:
 
 ```text
 notice: <RESOURCE>: Dependency <OTHER RESOURCE> has failures: true

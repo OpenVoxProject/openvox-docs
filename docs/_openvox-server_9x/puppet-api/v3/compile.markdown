@@ -3,7 +3,7 @@ layout: default
 title: "OpenVox Server: Puppet API: Compile"
 ---
 
-[PCore Generic Data]: https://github.com/OpenVoxProject/puppet-specifications/blob/master/language/data-types/pcore-generic-data.md
+[PCore Generic Data]: https://github.com/OpenVoxProject/puppet-specifications/blob/main/language/data-types/pcore-generic-data.md
 [`auth.conf` documentation]: ../../config_file_auth.html
 [v4 catalog schema]: ../v4/catalog.json
 

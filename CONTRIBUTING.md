@@ -98,6 +98,11 @@ Use the following terms for the individual components:
 - OpenFact
 - OpenBolt
 
+Commands keep their Puppet names, so write them as they exist on a system:
+
+- OpenVox provides the `puppet` command, for example `puppet agent --test`
+- OpenVox Server provides the `puppetserver` command, for example `puppetserver ca list`
+
 In the OpenBolt docs:
 
 - Use `OpenBolt` for the product, its packages, the project, and the release series ("OpenBolt 5").
@@ -131,6 +136,7 @@ In the OpenBolt docs:
 - Follow the [Google developer documentation style guide](https://developers.google.com/style) for general conventions
 - Use American English spelling: _color_, _specialize_
 - Use the serial comma: "... supported on Unix, Linux, and Windows"
+- Write dates as `Month D, YYYY`, for example `May 4, 2026`; all-numeric dates are ambiguous across locales
 - Avoid idioms or metaphors that may not translate across languages and cultures
 
 ### Formatting
