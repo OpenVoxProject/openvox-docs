@@ -14,7 +14,7 @@ then check out [Using VoxBox in CI](voxbox.html).
 ## Choosing a Ruby
 
 The DevKit needs Ruby 3.2 or later.
-To test a module against OpenVox 8, use Ruby 3.2 or 3.3: the OpenVox 8 gem doesn't start on Ruby 3.4 or later.
+To test a module against OpenVox 8, use Ruby 3.2 or 3.3: the OpenVox 8 gem fails under Bundler on Ruby 3.4 or later.
 Run `ruby --version` to see what you have.
 You can get a suitable Ruby from three places:
 
@@ -23,6 +23,8 @@ You can get a suitable Ruby from three places:
 | The one in the `openvox-agent` package | You develop on Linux and have the agent installed.                           |
 | Your operating system's                | It is version 3.2 or later.                                                  |
 | One you install yourself               | You're on macOS, the others are too old, or you test on several versions.    |
+
+On Windows, [VoxBox](voxbox.html) is the most practical route: it needs only Docker or Podman, and a system-wide Ruby and Bundler install is awkward there.
 
 ### The agent's Ruby
 
@@ -35,7 +37,7 @@ export PATH="/opt/puppetlabs/puppet/bin:$PATH"
 ruby --version
 ```
 
-The directory also holds the agent's own `curl` and `openssl`, so that shell uses those too.
+The directory also holds the agent's own `openssl`, and the OpenVox 8 agent's `curl`, so that shell uses those too.
 
 Some gems compile C code when they install.
 The agent package includes the Ruby headers they need but no compiler, so install one: the `gcc`, `gcc-c++`, and `make` packages on RedHat family Linux, or `build-essential` on Debian family Linux.
@@ -56,7 +58,7 @@ sudo dnf module enable ruby:3.3
 
 The reset matters on Enterprise Linux 8, where installing the default Ruby locks the system to the 2.5 stream.
 
-Install Ruby with its headers, Bundler, a compiler, and the `libffi` headers:
+On a release that packages Ruby 3.2 or later, install Ruby with its headers, Bundler, a compiler, and the `libffi` headers:
 
 ```console
 # RedHat family
