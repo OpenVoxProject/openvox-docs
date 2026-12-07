@@ -32,7 +32,7 @@ The node name is all an ENC receives: it can't see the node's facts or its trust
 
 To classify on trusted data, write a node terminus in Ruby instead. Start from [`plain.rb`][plain.rb], save it as `lib/puppet/indirector/node/<NAME>.rb` in a module in a global module directory (see [the base modulepath][base modulepath]), and set `node_terminus` to `<NAME>`.
 
-A terminus reads trusted data with `Puppet.lookup(:trusted_information)`. It receives facts only while a catalog compiles, not when the agent first requests its node, so don't choose an environment from facts.
+A terminus reads trusted data with `Puppet.lookup(:trusted_information) { Puppet::Context::TrustedInformation.local(node) }`. It receives facts only while a catalog compiles, not when the agent first requests its node, so don't choose an environment from facts.
 
 ENCs can co-exist with standard node definitions in `site.pp`, and the classes declared in each source are merged together.
 
@@ -79,9 +79,9 @@ To tell OpenVox Server to use an ENC, you need to set two [settings](./config_ab
 
 ## ENC output format
 
-ENCs must return either a [YAML](http://www.yaml.org) hash or nothing. This hash can contain `classes`, `parameters`, and `environment` keys, and each one is optional. ENCs should exit with an exit code of 0 when functioning normally, and can exit with a non-zero exit code if you want Puppet to behave as though the requested node was not found.
+ENCs must return either a [YAML](http://www.yaml.org) hash or nothing. This hash can contain `classes`, `parameters`, and `environment` keys, and each one is optional. ENCs should exit with an exit code of 0 when functioning normally; any other exit code fails the node lookup, with the ENC's output in the error message.
 
-If an ENC returns nothing or exits with a non-zero exit code, the catalog compilation fails with a "could not find node" error, and the node is unable to retrieve configurations.
+If an ENC returns nothing, the catalog compilation fails with a "could not find node" error, and the node is unable to retrieve configurations.
 
 ### Classes
 
@@ -195,7 +195,7 @@ This ENC classifies nodes from one YAML file on the server. It runs on the Ruby 
    sudo chmod 0755 /usr/local/bin/openvox-enc
    ```
 
-2. Create `/etc/puppetlabs/puppet/enc.yaml`. Each key is a certname or a shell glob, and each value follows the [ENC output format](#enc-output-format). The script returns the first entry that matches, so list a certname before any glob that also matches it. Quote a key that starts with `*`.
+2. Create `/etc/puppetlabs/puppet/enc.yaml`. Each key is a certname or a shell glob, and each value follows the [ENC output format](#enc-output-format). The script returns the first entry that matches, so list a certname before any glob that also matches it. Quote a key that starts with `*`. Every environment you name here must exist on the server; the example uses `staging`.
 
    ```yaml
    ---
@@ -213,7 +213,7 @@ This ENC classifies nodes from one YAML file on the server. It runs on the Ruby 
        - role::base
    ```
 
-   Keep the file outside your environments, because the ENC is what assigns a node to one. Without the final `'*'` entry, a node that matches nothing gets no classes.
+   Keep the file outside your environments, because the ENC is what assigns a node to one. Without the final `'*'` entry, a node that matches nothing gets no classes from this ENC.
 
 3. Run the script as the `puppet` user, which is how OpenVox Server runs it:
 
