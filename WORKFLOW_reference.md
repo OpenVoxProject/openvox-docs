@@ -46,7 +46,7 @@ Rendering takes place in `lib/puppet_references/puppet/man.rb` Line 78 ff
 
 #### PuppetDoc
 
-Completely rendered using `puppet doc` command from openvox repo documentation
+Completely rendered by the reference code in the openvox repo, called from `lib/puppet_references/quarantine/get_reference.rb`
 
 #### Type
 
@@ -174,7 +174,7 @@ references = [
 ##### PuppetDoc Workflow
 
 1. calls build_reference
-1. calls `puppet doc` command
+1. runs `get_reference.rb`, which calls the code behind the deprecated `puppet doc -r` command
 1. calls clean_configuration_reference
     1. replaces fqdn with fixed string
 1. sets header data
