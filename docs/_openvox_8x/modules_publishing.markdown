@@ -175,13 +175,24 @@ Your module's README, Changelog,and License files are displayed on your module's
 
 ## Deprecate a module on the Forge
 
-To let your module users know that you are no longer maintaining your module and that they should cease using it, deprecate your module on the Forge.
+To let your module users know that you are no longer maintaining your module and that they should cease using it, deprecate your module on the Forge. The Forge API has no way to undo a deprecation.
 
-1. File a [FORGE](https://tickets.puppetlabs.com/projects/FORGE) ticket in our JIRA project. The ticket should include:
+1. Log in to the [Puppet Forge][forge] and create an API key in your profile.
 
-   * The full name of the module to be deprecated, such as `puppetlabs-apache`.
-   * Optionally, the reason for the deprecation. The reason will be publicly displayed on the Forge.
-   * Optionally, a recommended alternative module or workaround.
+2. Send a `deprecate` request to the [Forge API](https://forgeapi.puppet.com/#tag/Module-Operations/operation/deprecateModule). Replace `<API_KEY>` with your key and `<MODULE_SLUG>` with the full name of the module, such as `camptocamp-postfix`:
+
+   ```console
+   curl --request PATCH \
+     --header 'Authorization: Bearer <API_KEY>' \
+     --header 'Content-Type: application/json' \
+     --data '{"action": "deprecate", "params": {"reason": "<REASON>", "replacement_slug": "<REPLACEMENT_SLUG>"}}' \
+     https://forgeapi.puppet.com/v3/modules/<MODULE_SLUG>
+   ```
+
+   Both `params` values are optional. Replace each one or remove it:
+
+   * `<REASON>` is the reason for the deprecation, such as `No longer maintained`. It is publicly displayed on the Forge.
+   * `<REPLACEMENT_SLUG>` is the full name of a recommended alternative module, such as `puppet-postfix`.
 
 ## Delete a module release from the Forge
 

@@ -25,7 +25,7 @@ The `metadata.json` file uses standard JSON syntax and contains a single JSON ob
   "license": "Apache-2.0",
   "source": "https://github.com/puppetlabs/puppetlabs-ntp",
   "project_page": "https://github.com/puppetlabs/puppetlabs-ntp",
-  "issues_url": "https://tickets.puppetlabs.com/browse/MODULES",
+  "issues_url": "https://github.com/puppetlabs/puppetlabs-ntp/issues",
   "dependencies": [
     { "name":"puppetlabs/stdlib","version_requirement":">= 4.13.1 < 5.0.0" }
   ],
