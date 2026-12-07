@@ -30,8 +30,8 @@ facts.
 
 - [#2344 - Bolt error caused by a Facter warning on
   Windows](https://github.com/puppetlabs/bolt/issues/2344)
-- [FACT_1349 - testing custom fact via RUBYLIB causes
-  segfaults](https://tickets.puppetlabs.com/browse/FACT-1349)
+- [FACT-1349 - testing custom fact via RUBYLIB causes
+  segfaults](https://puppet.atlassian.net/browse/FACT-1349)
 
 ## Tasks executed with PowerShell version 2.x or earlier cannot use parameters named `type`
 

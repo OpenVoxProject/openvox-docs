@@ -7,7 +7,6 @@ title: "Puppet's services: Puppet device"
 [man]: ./man/device.html
 [device.conf]: ./config_file_device.html
 [deviceconfig]: configuration.html#deviceconfig
-[PUP-1391]: https://tickets.puppetlabs.com/browse/PUP-1391
 [report]: ./reporting_about.html
 
 ## Overview
@@ -32,8 +31,6 @@ You should run Puppet device as:
 
 * `root` on \*nix systems
 * Either `LocalService` or a member of the `Administrators` group on Windows systems
-
-Due to a bug [PUP-1391][], the `--user=root` option is required, even when Puppet device is run as root, for runs that create certificates or keys.
 
 ### Logging
 
@@ -117,7 +114,7 @@ node 'device.example.com' {
 To run Puppet device on demand and manage all of the devices specified in [device.conf][]
 
 ```console
-puppet device -v --user=root
+puppet device -v
 ```
 
 Since Puppet device doesn't run as a service, you must manually create a cron job or scheduled task if you want it to run on a regular basis.
@@ -125,7 +122,7 @@ Since Puppet device doesn't run as a service, you must manually create a cron jo
 On \*nix, you can use the Puppet resource command to set up a cron job. Below is an example that runs Puppet device once an hour; adjust the path to the Puppet command if you are not using Puppet Enterprise.
 
 ```console
-sudo puppet resource cron puppet-device ensure=present user=root minute=30 command='/opt/puppetlabs/bin/puppet device --user=root --logdest syslog'
+sudo puppet resource cron puppet-device ensure=present user=root minute=30 command='/opt/puppetlabs/bin/puppet device --logdest syslog'
 ```
 
 ## Limitations with other Puppet applications
