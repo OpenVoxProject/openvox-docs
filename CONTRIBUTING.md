@@ -100,7 +100,7 @@ Use the following terms for the individual components:
 
 Commands keep their Puppet names, so write them as they exist on a system:
 
-- OpenVox provides the `puppet` command, for example `puppet agent --test`
+- The OpenVox agent provides the `puppet` command, for example `puppet agent --test`
 - OpenVox Server provides the `puppetserver` command, for example `puppetserver ca list`
 
 In the OpenBolt docs:
