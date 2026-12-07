@@ -174,7 +174,7 @@ This ENC classifies nodes from one YAML file on the server. It runs on the Ruby 
 
    require 'yaml'
 
-   data_file = ENV.fetch('ENC_DATA', '/etc/puppetlabs/puppet/enc.yaml')
+   data_file = '/etc/puppetlabs/puppet/enc.yaml'
 
    begin
      certname = ARGV.fetch(0) { raise ArgumentError, 'usage: openvox-enc <certname>' }
@@ -227,8 +227,6 @@ This ENC classifies nodes from one YAML file on the server. It runs on the Ruby 
    - role::webserver
    environment: staging
    ```
-
-   To test another data file, set the `ENC_DATA` environment variable to its path.
 
 4. Set `external_nodes` to `/usr/local/bin/openvox-enc` as described in [Connecting an ENC](#connecting-an-enc), then restart the `puppetserver` service.
 
