@@ -7,23 +7,107 @@ Most of the Vox Pupuli developer kit is implemented in the Ruby language.
 This means that most of setting up the devkit entails making sure that you have a working Ruby installation.
 More advanced module maintainers might also configure Ruby version management so that you can test your modules under multiple Ruby and OpenVox versions.
 
-The full instructions for installing Ruby and Bundler are out of scope for this guide,
-but in general whether running RedHat family Linux, Debian family Linux, Windows, or macOS,
-you will install packages such as `ruby`, `ruby-devel`, and `rubygems-bundler` using your system package management tooling.
-The package names may vary slightly, and may also pull in dependencies like `gcc`.
-
-If you're installing a custom version of Ruby or are on a platform like macOS which doesn't have a separate package for Bundler then you can install it directly with
-
-``` console
-sudo gem install bundler
-```
-
-Once you have a working Ruby environment you're ready to start using the Vox Pupuli testing suite!
-
 If you'd prefer to run the testing tools via a container runtime like Docker or Podman,
 then check out [Using VoxBox in CI](voxbox.html).
 {: .tip }
 
+## Choosing a Ruby
+
+The DevKit needs Ruby 3.2 or later.
+To test a module against OpenVox 8, use Ruby 3.2 or 3.3: the OpenVox 8 gem fails under Bundler on Ruby 3.4 or later.
+Run `ruby --version` to see what you have.
+You can get a suitable Ruby from three places:
+
+| Ruby                                   | Use it when                                                                  |
+|----------------------------------------|------------------------------------------------------------------------------|
+| The one in the `openvox-agent` package | You develop on Linux and have the agent installed.                           |
+| Your operating system's                | It is version 3.2 or later.                                                  |
+| One you install yourself               | You're on macOS, the others are too old, or you test on several versions.    |
+
+On Windows, [VoxBox](voxbox.html) is the most practical route: it needs only Docker or Podman, and a system-wide Ruby and Bundler install is awkward there.
+
+### The agent's Ruby
+
+The `openvox-agent` package includes Ruby and Bundler in `/opt/puppetlabs/puppet/bin`: Ruby 3.2 in OpenVox 8 and Ruby 4.0 in OpenVox 9.
+[Agent and runtime components](/openvox/latest/component_versions.html#agent-and-runtime-components) lists the exact version in each release.
+To use it, put that directory first on your `PATH` in the shell you develop in:
+
+```console
+export PATH="/opt/puppetlabs/puppet/bin:$PATH"
+ruby --version
+```
+
+The directory also holds the agent's own `openssl`, and the OpenVox 8 agent's `curl`, so that shell uses those too.
+
+Some gems compile C code when they install.
+The agent package includes the Ruby headers they need but no compiler, so install one: the `gcc`, `gcc-c++`, and `make` packages on RedHat family Linux, or `build-essential` on Debian family Linux.
+
+On macOS, use a Ruby you install yourself instead.
+The agent's Ruby there refuses to load the gems that Bundler compiles: `bundle install` succeeds, but the tools then fail with a `different Team IDs` error.
+
+### Your operating system's Ruby
+
+Enterprise Linux 10, Debian 13, and Ubuntu 24.04 package Ruby 3.2 or later.
+Enterprise Linux 8 and 9, Debian 12, Ubuntu 22.04, and macOS ship an older one.
+On Enterprise Linux 8 and 9 you can switch to Ruby 3.3 first:
+
+```console
+sudo dnf module reset ruby
+sudo dnf module enable ruby:3.3
+```
+
+The reset matters on Enterprise Linux 8, where installing the default Ruby locks the system to the 2.5 stream.
+
+On a release that packages Ruby 3.2 or later, install Ruby with its headers, Bundler, a compiler, and the `libffi` headers:
+
+```console
+# RedHat family
+sudo dnf install ruby ruby-devel rubygem-bundler gcc gcc-c++ make libffi-devel
+
+# Debian family
+sudo apt-get install ruby ruby-dev ruby-bundler build-essential libffi-dev
+```
+
+### A Ruby you install yourself
+
+A Ruby version manager installs Ruby in your home directory and selects a version for each project.
+Here is a non-exhaustive list of some to try out.
+
+* [Mise](https://mise.jdx.dev) and [asdf](https://github.com/asdf-vm/asdf)
+  * Both pluggable runtime version managers that let you change between Node.js versions the same as you would with Ruby.
+  Being so featureful can make them a bit slower than the more minimal options, but the familiarity of managing all your runtimes the same way often makes up for it.
+* [rbenv](https://rbenv.org)
+  * A minimal Ruby version manager that lets you configure the desired version on a per-project basis, changing versions as you enter the directory on the command line.
+* [rvm](https://rvm.io)
+  * The original Ruby version manager. It will install and manage Ruby versions and multiple gemsets for you.
+  It's fallen somewhat out of fashion these days because the way that it hooks into the shell environment can be fragile.
+* [rv](https://github.com/spinel-coop/rv)
+  * A brand new very fast Ruby gem and project manager. Some of us have tried the tool and love its potential. However, you should be aware that it's very new and hasn't been as battle tested as other options.
+
+For example, with rbenv:
+
+```console
+rbenv install --list        # shows the versions you can install
+rbenv install 3.3.14
+rbenv local 3.3.14          # run this in the module directory
+ruby --version
+```
+
+`rbenv local` records the version in a `.ruby-version` file, which Vox Pupuli modules ignore in Git.
+Ruby 3.3 runs both the OpenVox 8 and OpenVox 9 gems.
+
+### Keeping gems inside the module
+
+Whichever Ruby you choose, tell Bundler to install gems into the module directory.
+Run this once in each module, before its first `bundle install`:
+
+```console
+bundle config set --local path vendor/bundle
+```
+
+Without it, Bundler installs into the Ruby's own gem directory.
+A normal user often can't write there, and with the agent's Ruby you would be adding gems to the agent.
+Vox Pupuli modules already ignore `vendor/` and `.bundle/` in Git.
 
 ## Installing a devkit component
 
@@ -34,6 +118,7 @@ Experiment with that now by creating a `fakemodule` directory to represent a mod
 
 ```ruby
 # fakemodule/Gemfile
+source 'https://rubygems.org'
 
 gem 'openvox'
 ```
@@ -42,6 +127,7 @@ Now you can run OpenVox in context of that (fake) module's directory; navigate t
 
 ```console
 cd fakemodule
+bundle config set --local path vendor/bundle
 bundle install
 bundle exec puppet --version
 bundle exec puppet --help
@@ -51,8 +137,9 @@ You can specify the version you'd like to install by adding a second parameter i
 
 ```ruby
 # fakemodule/Gemfile
+source 'https://rubygems.org'
 
-gem 'openvox', '~> 8.0'
+gem 'openvox', '~> 9.0'
 ```
 
 Nearly all the tools in the Vox Pupuli test suite will be run via this pattern, so get used to typing `bundle exec`.
@@ -66,6 +153,7 @@ Let's try running some testing tasks from within a published Vox Pupuli module.
 ```console
 git clone https://github.com/voxpupuli/puppet-nginx.git
 cd puppet-nginx
+bundle config set --local path vendor/bundle
 bundle install
 bundle exec rake -T             # shows all available tasks
 bundle exec rake validate       # runs a specific task
@@ -73,6 +161,7 @@ bundle exec rake validate       # runs a specific task
 
 These tasks are part of the `voxpupuli-test` framework.
 To understand how they work, let's start smaller and add a simple `hello` task to the `fakemodule` directory.
+Add `gem 'rake'` to its `Gemfile`, run `bundle install` again, and create a `Rakefile`:
 
 ```ruby
 # fakemodule/Rakefile
@@ -205,18 +294,7 @@ It is beyond the scope to describe how to set up and maintain multiple Ruby vers
 It's often simpler to set your local Ruby environment to match the production environment in your infrastructure and then to rely on your CI pipeline to validate a matrix of OpenVox and Ruby versions.
 Nevertheless, the ability to do local direct testing with a variety of versions can be very useful, especially if you're maintaining a public module or pre-flighting an OpenVox upgrade before rolling updates out.
 
-If you'd like to explore the possibility, here is a non-exhaustive list of some Ruby version managers to try out.
-
-* [Mise](https://mise.jdx.dev) and [asdf](https://github.com/asdf-vm/asdf)
-  * Both pluggable runtime version managers that let you change between Node.js versions the same as you would with Ruby.
-  Being so featureful can make them a bit slower than the more minimal options, but the familiarity of managing all your runtimes the same way often makes up for it.
-* [rbenv](https://rbenv.org)
-  * A minimal Ruby version manager that lets you configure the desired version on a per-project basis, changing versions as you enter the directory on the command line.
-* [rvm](https://rvm.io)
-  * The original Ruby version manager. It will install and manage Ruby versions and multiple gemsets for you.
-  It's fallen somewhat out of fashion these days because the way that it hooks into the shell environment can be fragile.
-* [rv](https://github.com/spinel-coop/rv)
-  * A brand new very fast Ruby gem and project manager. Some of us have tried the tool and love its potential. However, you should be aware that it's very new and hasn't been as battle tested as other options.
+If you'd like to explore the possibility, use one of the [version managers listed above](#a-ruby-you-install-yourself).
 
 
 ## 🧩 [advanced] Overriding dependencies
