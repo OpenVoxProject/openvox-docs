@@ -79,7 +79,7 @@ To tell OpenVox Server to use an ENC, you need to set two [settings](./config_ab
 
 ## ENC output format
 
-ENCs must return either a [YAML](http://www.yaml.org) hash or nothing. This hash can contain `classes`, `parameters`, and `environment` keys, and each one is optional. ENCs should exit with an exit code of 0 when functioning normally; any other exit code fails the node lookup, with the ENC's output in the error message.
+ENCs must return either a [YAML](http://www.yaml.org) hash or nothing. This hash can contain `classes`, `parameters`, and `environment` keys, and each one is optional. ENCs must exit with an exit code of 0 when functioning normally; any other exit code fails the node lookup, with the ENC's output in the error message.
 
 If an ENC returns nothing, the catalog compilation fails with a "could not find node" error, and the node is unable to retrieve configurations.
 
@@ -230,6 +230,6 @@ This ENC classifies nodes from one YAML file on the server. It runs on the Ruby 
 
 4. Set `external_nodes` to `/usr/local/bin/openvox-enc` as described in [Connecting an ENC](#connecting-an-enc), then restart the `puppetserver` service.
 
-The script reads the data file on every compile, so an edit applies at the next agent run.
+OpenVox Server runs the script on every compile, and the script reads the data file each time, so an edit to either one applies at the next agent run without a restart.
 
 If the file is missing or isn't valid YAML, every compile fails, and the server log and the agent's error give the reason. Agents apply their cached catalog until you fix the file, unless [`usecacheonfailure`](configuration.html#usecacheonfailure) is off, as it is for `puppet agent --test`.
