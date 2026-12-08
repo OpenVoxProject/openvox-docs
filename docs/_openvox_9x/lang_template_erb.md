@@ -290,7 +290,7 @@ broadcastclient
 # Set up servers for ntpd with next options:
 # server - IP address or DNS name of upstream NTP server
 # iburst - allow send sync packages faster if upstream unavailable
-# prefer - select preferrable server
+# prefer - select preferable server
 # minpoll - set minimal update frequency
 # maxpoll - set maximal update frequency
 <% [@servers].flatten.each do |server| -%>

@@ -20,14 +20,14 @@ To generate YARD content, you must have a local copy of the OpenVox code reposit
 1. Clone the OpenVox code repository to your local workstation using git.
 
     ```console
-    git clone https://github.com/puppetlabs/puppet
+    git clone https://github.com/OpenVoxProject/openvox
     ```
 
-    This creates a directory named "puppet" in your current working directory.
+    This creates a directory named "openvox" in your current working directory.
 2. Enter the directory.
 
     ```console
-    cd puppet
+    cd openvox
     ```
 
 3. Install the `bundler` gem if it isn't already installed.
