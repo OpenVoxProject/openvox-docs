@@ -9,6 +9,7 @@ title: "Running OpenVox in FIPS mode"
 [openvox_platform]: openvox_platform.html
 [server_install_pre]: /openvox-server/latest/install_pre.html
 [server_known_issues]: /openvox-server/latest/known_issues.html
+[server_930]: /openvox-server/9.x/release_notes.html#openvox-server-930
 [openvoxdb_known_issues]: /openvoxdb/latest/known_issues.html
 [rhel_fips]: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/switching-rhel-to-fips-mode_security-hardening
 [openvox_bootstrap]: https://forge.puppet.com/modules/puppet/openvox_bootstrap
@@ -109,9 +110,9 @@ first.
 A FIPS agent works against a server that is not in FIPS mode, agents that are not
 in FIPS mode get their catalogs from a FIPS server, and a FIPS compiler works with a
 primary server that is not. If you need [hiera-eyaml][hiera_eyaml] or
-another Ruby `openssl` user on the server, run every server that compiles catalogs
-from that data, the primary and any compiler, on hosts that are not in FIPS mode,
-and keep the FIPS builds for agents (see [Known limitations](#known-limitations)).
+another Ruby `openssl` user on a FIPS server, run OpenVox Server 9.3.0 or later on
+every server that compiles catalogs from that data, the primary and any compiler
+(see [Known limitations](#known-limitations)).
 
 ### Picking the build in your automation
 
@@ -130,21 +131,22 @@ and keep the FIPS builds for agents (see [Known limitations](#known-limitations)
 These have all been reproduced on AlmaLinux 9 in FIPS mode with OpenVox 9.2
 agents and an OpenVox Server 9.1 FIPS build.
 
-### Ruby `openssl` is unavailable inside a FIPS server
+### Ruby `openssl` is unavailable inside a FIPS server before 9.3.0
 
-OpenVox Server runs Puppet code in JRuby, and JRuby's `openssl` library cannot load
-when the JVM's providers are the Bouncy Castle FIPS libraries. Anything that needs
-Ruby `openssl` on the server fails, with hiera-eyaml the common case:
+OpenVox Server runs Puppet code in JRuby. Before OpenVox Server 9.3.0, JRuby's
+`openssl` library cannot load when the JVM's providers are the Bouncy Castle FIPS
+libraries. Anything that needs Ruby `openssl` on the server fails, with
+hiera-eyaml the common case:
 
 ```text
 cannot load (ext) (org.jruby.ext.openssl.OpenSSL)
 ```
 
-Hiera data is decrypted on the server that compiles the catalog, so this applies
-to compilers as much as to the primary server: every server that compiles catalogs
-from eyaml-backed Hiera data has to run on a host that is not in FIPS mode. FIPS
-agents work against such servers, and the agent's Ruby decrypts the same values
-without trouble, for example with `eyaml decrypt`.
+The FIPS packages of [OpenVox Server 9.3.0][server_930] and later ship a FIPS
+build of the library, so hiera-eyaml, `puppetserver gem install`, and Ruby code
+that requires `openssl` or `net/https` work there. Hiera data is decrypted on the
+server that compiles the catalog, so upgrade the compilers as well as the primary
+server.
 
 ### puppetlabs-java_ks cannot import a private key
 
