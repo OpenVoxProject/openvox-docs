@@ -86,8 +86,9 @@ Uninstalling the cask leaves `puppet.conf` and the node's certificates in
 
 ## After installation
 
-1. Add `/opt/puppetlabs/bin` to your `PATH` if you want to run `puppet` and
-   `facter` without the full path.
+1. Open a new terminal window to run `puppet` and `facter` without the full
+   path. The package adds `/opt/puppetlabs/bin` to the `PATH` of terminals
+   opened after the install.
 
 2. Configure the server name in `puppet.conf` if your server is not reachable
    as `puppet`. For commonly changed settings, see the
