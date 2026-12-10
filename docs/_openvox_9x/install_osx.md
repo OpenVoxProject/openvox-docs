@@ -17,7 +17,8 @@ you do not need to install Ruby or other OpenVox dependencies separately.
 
 The [OpenVox Homebrew tap](https://github.com/OpenVoxProject/homebrew-openvox)
 publishes the agent as the `openvox9-agent` cask. You must have the
-[Homebrew package manager](https://brew.sh/) installed.
+[Homebrew package manager](https://brew.sh/) installed. The `openvox9-agent`
+cask requires macOS 13 Ventura or newer.
 
 To install the agent:
 
