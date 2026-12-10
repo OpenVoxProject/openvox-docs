@@ -7,25 +7,64 @@ title: "Installing OpenVox agent: macOS"
 
 These instructions cover installing `openvox-agent` on macOS systems.
 
-1. Before installing `openvox-agent`, read the [pre-install tasks](./install_pre.html).
+Before installing `openvox-agent`, read the [pre-install tasks](./install_pre.html).
 
-2. Download the current macOS package from
+You can install the agent with Homebrew or with the macOS installer package.
+Both methods install the same package, which bundles the runtime it needs, so
+you do not need to install Ruby or other OpenVox dependencies separately.
+
+## Install with Homebrew
+
+The [OpenVox Homebrew tap](https://github.com/OpenVoxProject/homebrew-openvox)
+publishes the agent as the `openvox9-agent` cask. You must have the
+[Homebrew package manager](https://brew.sh/) installed.
+
+To install the agent:
+
+```bash
+brew install --cask openvoxproject/openvox/openvox9-agent
+```
+
+To upgrade the agent:
+
+```bash
+brew upgrade --cask openvox9-agent
+```
+
+OpenVox 8 is published as the `openvox8-agent` cask. The two casks conflict, so
+Homebrew can't upgrade from one to the other and refuses to install
+`openvox9-agent` while `openvox8-agent` is installed. To move from OpenVox 8 to
+OpenVox 9, read [Upgrading from OpenVox 8 to OpenVox 9](./upgrade_major.html),
+then uninstall the old cask and install the new one:
+
+```bash
+brew uninstall --cask openvox8-agent
+brew install --cask openvoxproject/openvox/openvox9-agent
+```
+
+To uninstall the agent:
+
+```bash
+brew uninstall --cask openvox9-agent
+```
+
+Uninstalling the cask leaves `puppet.conf` and the node's certificates in
+`/etc/puppetlabs/` in place.
+
+## Install with the macOS installer (DMG)
+
+1. Download the current macOS package from
    <https://downloads.voxpupuli.org/mac/openvox9/>.
 
-   The macOS package bundles the runtime it needs, so you do not need to install
-   Ruby or other OpenVox dependencies separately.
+2. Install the package with the graphical installer or from the command line.
 
-3. Install the package.
-
-   You can use the graphical installer or install from the command line.
-
-## Graphical installation
+### Graphical installation
 
 1. Open the downloaded disk image.
 2. Run the included installer package.
 3. Follow the prompts to complete the installation.
 
-## Command-line installation
+### Command-line installation
 
 1. Mount the disk image:
 
