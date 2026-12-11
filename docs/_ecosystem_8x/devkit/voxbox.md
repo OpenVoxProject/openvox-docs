@@ -72,7 +72,7 @@ variables:
 
 default:
   image:
-    name: ghcr.io/voxpupuli/voxbox:10.0.0-openvox8.28.1
+    name: ghcr.io/voxpupuli/voxbox:10.2.0-openvox8.34.0
     entrypoint: [""]
 
 lint:puppet:
@@ -87,14 +87,15 @@ so pinning one (as these examples do) also settles the path question.
 
 Since [VoxBox 10.0.0](https://github.com/voxpupuli/container-voxbox/releases/tag/v10.0.0), the container is
 versioned independently of the OpenVox it bundles, and release tags name both components:
-`10.0.0-openvox8.28.1` pins exact VoxBox and OpenVox versions, and the shorter `10.0.0-openvox8` pins the same
-VoxBox release for the OpenVox 8 flavor. The moving `latest` tag points to the highest published VoxBox release,
-so it doesn't tell you which OpenVox major you're testing against and can jump majors underneath you.
+`10.2.0-openvox8.34.0` pins exact VoxBox and OpenVox versions, and the shorter `10.2.0-openvox8` pins the same
+VoxBox release for the OpenVox 8 flavor. [VoxBox 10.2.0](https://github.com/voxpupuli/container-voxbox/releases/tag/v10.2.0)
+added an OpenVox 9 flavor (`10.2.0-openvox9`) and moved the `latest` tag to it, so `latest` now tests against
+OpenVox 9 instead of OpenVox 8.
 Legacy tags such as `8`, `8-latest`, and `8.28.1-latest` remain available but are frozen and will no longer be
 updated. See the upstream [version schema](https://github.com/voxpupuli/container-voxbox#version-schema) for
 the full scheme.
 
-The local examples above use `:latest` for brevity, which is fine for interactive use.
+The local examples above use `:latest` for brevity, which is fine for interactive use if you want OpenVox 9.
 For reproducible CI, pin a versioned release tag or an immutable `sha-<git-sha>` tag, as the GitLab examples on
 this page do. If your modules target a specific OpenVox major, pick a tag with a matching `-openvox<major>` suffix.
 {: .warning }
@@ -105,7 +106,7 @@ For a [code quality report](https://docs.gitlab.com/ci/testing/code_quality/):
 ```yaml
 code-quality:
   image:
-    name: ghcr.io/voxpupuli/voxbox:10.0.0-openvox8.28.1
+    name: ghcr.io/voxpupuli/voxbox:10.2.0-openvox8.34.0
     entrypoint: [""]
   stage: lint
   script:
@@ -131,7 +132,7 @@ Then add the job:
 ```yaml
 rspec:
   image:
-    name: ghcr.io/voxpupuli/voxbox:10.0.0-openvox8.28.1
+    name: ghcr.io/voxpupuli/voxbox:10.2.0-openvox8.34.0
     entrypoint: [""]
   stage: test
   script:
@@ -160,7 +161,7 @@ Fix it by blanking the entrypoint in your job's `image:` block:
 
 ```yaml
 image:
-  name: ghcr.io/voxpupuli/voxbox:10.0.0-openvox8.28.1
+  name: ghcr.io/voxpupuli/voxbox:10.2.0-openvox8.34.0
   entrypoint: [""]
 ```
 
