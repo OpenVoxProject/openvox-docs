@@ -342,6 +342,7 @@ Because these shell out to Bundler, they need the module's gems installed (`bund
 
 If you'd rather not maintain a Ruby toolchain on the host, set `type = "voxbox"` in the `[runner]` section of your config file (or export `JIG_RUNNER_TYPE=voxbox`).
 Jig then runs the same three commands inside the [VoxBox](voxbox.html) container, mounting the module at `/repo`, so the only host dependency is Docker or Podman.
+The default image is `ghcr.io/voxpupuli/voxbox:latest`, which bundles OpenVox 9 since VoxBox 10.2.0; to test against OpenVox 8, set `image` to an `-openvox8` tag such as `ghcr.io/voxpupuli/voxbox:10.2.0-openvox8`.
 This is the most practical route on Windows, where a system-wide Bundler install is awkward.
 
 ## Migrate an existing module to Jig
