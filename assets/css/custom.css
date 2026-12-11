@@ -1,3 +1,60 @@
+/* OpenVox "Deep Teal" palette, shared with the main site.
+   Values are copied from voxblocks 1.0.0 (src/tokens/tokens.css in
+   OpenVoxProject/voxblocks), whose --vox-color-* tokens map one-to-one onto
+   the theme's --vp-c-* variables. Update them by hand when voxblocks changes. */
+:root {
+  --vp-c-brand-1: #0f5c5c;
+  --vp-c-brand-2: #0a4f49;
+  --vp-c-brand-3: #106b66;
+  --vp-c-brand-soft: rgba(16, 107, 102, 0.14);
+
+  --vp-c-bg: #f5faf9;
+  --vp-c-bg-alt: #e8f1ef;
+  --vp-c-bg-soft: #e8f1ef;
+  --vp-c-bg-elv: #ffffff;
+
+  --vp-c-text-1: #12262c;
+  --vp-c-text-2: #4c6469;
+  --vp-c-text-3: #5c7377;
+
+  --vp-c-divider: rgba(18, 38, 44, 0.12);
+
+  /* Code blocks sit on the elevated surface: on --vp-c-bg-alt the theme's
+     GitHub syntax colors for comments and keywords drop below 4.5:1. */
+  --vp-code-block-bg: var(--vp-c-bg-elv);
+
+  /* The theme's default hero gradient is purple to cyan. Use brand teal to
+     the voxblocks cobalt accent (--vox-color-accent-3) instead. */
+  --vp-home-hero-name-background: -webkit-linear-gradient(120deg, #106b66 30%, #3e66d2);
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, #106b66 50%, #3e66d2 50%);
+}
+
+.dark {
+  --vp-c-brand-1: #7fd8cf;
+  /* voxblocks uses #0b5c52 here as a button hover fill. The theme also uses
+     brand-2 as link hover text, where that is unreadable on a dark page, so
+     links get --vox-palette-teal-600 and the button keeps the voxblocks fill. */
+  --vp-c-brand-2: #2cbab0;
+  --vp-button-brand-hover-bg: #0b5c52;
+  --vp-c-brand-3: #0e7267;
+  --vp-c-brand-soft: rgba(127, 216, 207, 0.16);
+
+  --vp-c-bg: #0d1417;
+  --vp-c-bg-alt: #131b1f;
+  --vp-c-bg-soft: #131b1f;
+  --vp-c-bg-elv: #161f23;
+
+  --vp-c-text-1: #dff3f0;
+  --vp-c-text-2: #9fb8bb;
+  --vp-c-text-3: #88999c;
+
+  --vp-c-divider: rgba(159, 184, 187, 0.24);
+
+  /* Brand teal to --vox-color-accent-1, both light enough for a dark page. */
+  --vp-home-hero-name-background: -webkit-linear-gradient(120deg, #7fd8cf 30%, #a7b7e4);
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, #7fd8cf 50%, #a7b7e4 50%);
+}
+
 table.resolution > tbody > tr:last-child {
   border-top: 2px solid black;
   font-weight: bold;
@@ -72,7 +129,7 @@ table.resolution > tbody > tr:last-child > td:first-child {
 
 .VPVersionPickerItem.is-active .VPVersionPickerBadge {
   background-color: var(--vp-c-brand-1);
-  color: var(--vp-c-white);
+  color: var(--vp-c-bg);
 }
 
 /* Viewport-pinned notice on pages of frozen (non-latest) doc versions.
@@ -101,7 +158,7 @@ table.resolution > tbody > tr:last-child > td:first-child {
 }
 
 .VPOutdatedBanner a:hover {
-  color: var(--vp-c-danger-2);
+  color: var(--vp-c-text-1);
 }
 
 /* Highlight the active page more visibly */
@@ -114,4 +171,15 @@ table.resolution > tbody > tr:last-child > td:first-child {
   background-color: var(--vp-c-brand-soft);
   border-radius: 0.25em;
   padding-left: 1em;
+}
+
+/* tabs.css hard-codes two grays and a blue for the tab labels, which leaves
+   the active label unreadable in dark mode. Use the theme's variables. */
+.tab > * > a {
+  color: var(--vp-c-text-2);
+}
+
+.tab > .active > a {
+  color: var(--vp-c-text-1);
+  border-color: var(--vp-c-brand-1);
 }
