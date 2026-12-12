@@ -217,7 +217,24 @@ Do this when the new major becomes the stable release.
    for `latest` bookmarks (the content still lives at `/openvox/8.x/<page>`). Diff the
    8.x vs 9.x page sets and decide how to handle removed pages before promoting.
 
-6. Rebuild and verify: `/openvox/latest/` now serves the 9.x content, `/openvox/8.x/`
+6. **Generate the new series' component-version tables.** The Component Versions
+   page reads one data file for each OpenVox series, and the build refreshes only
+   the series named in its loop. Add the new series to the `for series in` loop in
+   `.github/workflows/build.yaml`, then generate the data files:
+
+   ```console
+   for task in agent_versions server_versions openvoxdb_versions; do
+     SERIES=9. bundle exec rake references:$task
+   done
+   ```
+
+   Commit the three `openvox_9x.yml` files this writes under
+   `_data/agent_release_contents/`, `_data/server_release_contents/`, and
+   `_data/openvoxdb_release_contents/`. The build falls back to them when the
+   GitHub API is unreachable. Without this step, the 9.x page shows "No stable
+   releases yet" in every table.
+
+7. Rebuild and verify: `/openvox/latest/` now serves the 9.x content, `/openvox/8.x/`
    stays frozen, and the version selector marks 9.x as `latest`.
 
 ### Rollback
