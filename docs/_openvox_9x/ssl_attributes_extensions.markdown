@@ -91,9 +91,6 @@ A more complex use might be to embed an instance-specific ID and write a policy 
 can check it against a list of your recently requested instances on a public cloud, like EC2 or
 GCE.
 
-You can also sign requests using authorization extensions and the `--allow-authorization-extensions`
-flag for `puppetserver ca sign`.
-
 ### Manually checking for custom attributes in CSRs
 
 You can check for custom attributes by using OpenSSL to dump a PEM-format CSR to text format.
@@ -167,6 +164,12 @@ requires them for requests to write access rules.
 If you use [policy-based autosigning][autosign_policy], your policy executable receives the
 complete CSR in PEM format. The executable can extract and inspect the extension requests, and
 use them when deciding whether to sign the certificate.
+
+By default, the CA refuses to sign a CSR that requests an extension in the ppAuthCertExt OID
+range, such as `pp_authorization` or `pp_auth_role`. To sign these requests, set
+`allow-authorization-extensions` to `true` in the `certificate-authority` section of OpenVox
+Server's [`ca.conf` file](/openvox-server/9.x/config_file_ca.html#signing-settings), then restart
+the server.
 
 ### Manually checking for extensions in CSRs and certificates
 
