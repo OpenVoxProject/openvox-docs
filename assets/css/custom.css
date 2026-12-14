@@ -65,6 +65,23 @@ table.resolution > tbody > tr:last-child > td:first-child {
   text-align: right;
 }
 
+/* Link back to the project website, above the version picker */
+.VPMainSiteLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.VPMainSiteLink:hover {
+  color: var(--vp-c-brand-1);
+}
+
 /* Per-product version picker at the top of the sidebar */
 .VPVersionPicker {
   margin-bottom: 1rem;
