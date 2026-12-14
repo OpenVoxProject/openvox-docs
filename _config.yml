@@ -44,6 +44,14 @@ jekyll_vitepress:
   github_sponsor:
     enabled: true
     user: voxpupuli
+  # Links back to the project website, shown under every page.
+  footer:
+    show_on_docs: true
+    message: >-
+      <a href="https://openvoxproject.org/">OpenVox website</a> &middot;
+      <a href="https://openvoxproject.org/get-support.html">Get Support</a> &middot;
+      <a href="https://openvoxproject.org/community.html">Join the Community</a> &middot;
+      <a href="https://voxpupuli.org/">Vox Pupuli</a>
 
 
 collections_dir: docs
