@@ -23,7 +23,11 @@ kramdown:
 jekyll_vitepress:
   branding:
     logo:
+      # `default` is the tab icon. The header shows the single-colour mark
+      # that openvoxproject.org uses, in the text colour of each theme.
       default: 'https://github.com/voxpupuli/logos/blob/master/images/OpenVox/Sticker/HexagonSticker.svg?raw=true'
+      light: /assets/images/openvox-mark-light.svg
+      dark: /assets/images/openvox-mark-dark.svg
       alt: OpenVox Automation Framework
   # Social-card image for Open Graph / Twitter tags. Falls back to `logo`
   # without this, but width/height are only emitted when set here.
