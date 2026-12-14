@@ -65,6 +65,11 @@ table.resolution > tbody > tr:last-child > td:first-child {
   text-align: right;
 }
 
+/* Keep each footer link on one line when the row wraps on narrow screens */
+.VPFooter .message a {
+  white-space: nowrap;
+}
+
 /* Per-product version picker at the top of the sidebar */
 .VPVersionPicker {
   margin-bottom: 1rem;

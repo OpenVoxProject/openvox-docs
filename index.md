@@ -16,6 +16,9 @@ hero:
   - theme: alt
     text: Release Notes
     link: /openvox/latest/release_notes.html
+  - theme: alt
+    text: Project Website
+    link: https://openvoxproject.org/
 
 features:
   - icon: 🖼️
