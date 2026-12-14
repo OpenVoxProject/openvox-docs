@@ -7,10 +7,7 @@ For a list of all known issues, visit the [OpenVox Server issue tracker](https:/
 
 ## Potential JAVA ARGS settings
 
-If you're working outside of lab environment, increase `ReservedCodeCache` to `512m` under normal load. If you're working with 6-12 JRuby instances (or a `max-requests-per-instance` value significantly less
-than 100k), run with a `ReservedCodeCache` of 1G. Twelve or more JRuby instances in a single server might require 2G or more.
-
-Similar caveats regarding scaling `ReservedCodeCache` might apply if users are managing `MaxMetaspace`.
+Outside of a lab environment, set `-XX:ReservedCodeCacheSize` to at least `512m`. Use `1g` for 6 to 12 JRuby instances and `2g`, the largest value the JVM accepts, for more than 12. See [Code cache size](./tuning_guide.html#code-cache-size) in the tuning guide.
 
 ## `tmp` directory mounted `noexec`
 

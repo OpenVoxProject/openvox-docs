@@ -1,169 +1,100 @@
 ---
 layout: default
-title: "Puppet Server: Tuning Guide"
+title: "OpenVox Server: Tuning Guide"
 canonical: "/puppetserver/latest/tuning_guide.html"
 ---
 
-Puppet Server provides many configuration options that can be used to tune the
-server for maximum performance and hardware resource utilization. In this guide,
-we'll highlight some of the most important settings that you can use to get
-the best performance in your environment.
+Three settings decide how much work one OpenVox Server can do: the number of JRuby instances, the JVM heap size, and the JVM code cache size. Size them together.
 
-## Puppet Server and JRuby
+## How OpenVox Server uses JRuby
 
-Before you begin tuning your configuration, it's helpful to have a little bit
-of context on how Puppet Server uses JRuby to handle incoming HTTP requests from
-your Puppet agents.
+OpenVox Server runs Puppet's Ruby code in a pool of JRuby instances. The Ruby code is not thread-safe, so each instance handles one request at a time. When every instance is busy, new requests wait until one is free.
 
-When Puppet Server starts up, it creates a pool of JRuby interpreters to use
-as workers when it needs need to execute some of the Puppet Ruby code. You can think
-of these almost as individual Ruby "virtual machines" that are controlled by
-Puppet Server; it's not entirely dissimilar to the way that Passenger spawns
-several Ruby processes to hand off work to.
+## Sizing a server
 
-Puppet Server isolates these JRuby instances so that they will only be allowed
-to handle one request at a time. This ensures that we don't encounter any
-concurrency issues, because the Ruby code is not thread-safe. When an HTTP request
-comes in to Puppet Server, and it determines that some Ruby code will need to be
-executed in order to handle the request, Puppet Server "borrows" a JRuby instance
-from the pool, uses it to do the work, and then "returns" it to the pool.  If
-there are no JRuby instances available in the pool at the time a request
-comes in (presumably because all of the JRuby instances are already in use handling
-other requests), Puppet Server will block the request until one becomes available.
+| Setting | Starting point |
+| --- | --- |
+| JRuby instances | At most the number of CPU cores |
+| Heap | 512 MB, plus 512 MB for each JRuby instance |
+| Code cache | `512m` for fewer than 6 instances, `1g` for 6 to 12, `2g` for more than 12 |
 
-(In the future, this approach will allow us to do some really powerful things
-such as creating multiple pools of JRubies and isolating each of your Puppet
-environments to a single pool, to ensure that there is no pollution from one
-Puppet environment to the next.)
+Set the number of JRuby instances with `max-active-instances` in the `jruby-puppet` section of [`puppetserver.conf`](./config_file_puppetserver.html). Set the heap with `-Xms` and `-Xmx`, and the code cache with `-XX:ReservedCodeCacheSize`, in `JAVA_ARGS` in the defaults file.
 
-This brings us to the two most important settings that you can use to tune your
-Puppet Server.
+The defaults file is `/etc/sysconfig/puppetserver` on Red Hat family systems and `/etc/default/puppetserver` on Debian and Ubuntu. [Restart the service](./restarting.html) after you change these settings.
 
-### Number of JRubies
+### Number of JRuby instances
 
-The most important setting that you can use to improve the throughput of your
-Puppet Server installation is the [`max-active-instances`](./config_file_puppetserver.html)
-setting.  The value of this setting is used by Puppet Server to determine how
-many JRuby instances to create when the server starts up.
+`max-active-instances` is the number of requests the server can run Ruby code for at the same time. If you don't set it, the server uses one fewer than the number of CPU cores, with a maximum of 4. That maximum is too low for a large host, so set the value yourself.
 
-From a practical perspective, this setting basically controls how many Puppet
-agent runs Puppet Server can handle concurrently. The minimum value you can
-get away with here is `1`, and if your installation is small enough that
-you're unlikely to ever have more than one Puppet agent checking in with the
-server at exactly the same time, this is totally sufficient.
+Setting it higher than the number of CPU cores doesn't let the server do more work, unless requests spend time waiting on the network, for example in a report processor.
 
-However, if you specify a value of `1` for this setting, and then you have two
-Puppet agent runs hitting the server at the same time, the requests being made by the
-second agent will be effectively blocked until the server has finished handling all of the
-requests from the first agent. In other words, one of Puppet Server's threads will have
-"borrowed" the single JRuby instance from the pool to handle the requests from the first
-agent, and only when those requests are completed will it return the JRuby instance
-to the pool. At that point, the next thread can "borrow" the JRuby instance to
-use to handle the requests from the second agent.
+### JVM heap size
 
-Assuming you have more than one CPU core in your machine, this situation means
-that you won't be getting the maximum possible throughput from your Puppet Server
-installation. Increasing the value from `1` to `2` would mean that Puppet Server
-could now use a second CPU core to handle the requests from a second Puppet agent
-simultaneously.
+Each JRuby instance loads its own copy of Puppet's Ruby code and your modules, and needs working memory to compile catalogs. Allow more than 512 MB for each instance if you have many modules or a lot of Hiera data. Set `-Xms` and `-Xmx` to the same value. The packages ship with a 2 GB heap.
 
-It follows, then, that the maximum sensible value to use for this setting will
-be roughly the number of CPU cores you have in your server. Setting the value
-to something much higher than that won't improve performance, because even if there
-are extra JRuby instances available in the pool to do work, they won't be able
-to actually do any work if all of the CPU cores are already busy using JRuby
-instances to handle incoming agent requests.
+The host needs more memory than the heap. The code cache and other JVM memory come on top of it, and the service doesn't start unless the host has at least 1.1 times the heap size in RAM.
 
-(There are some exceptions to this rule. For example, if you have report processors that make a network connection as part of the processing of a report, and if there is a chance
-that the network operation is slow and will block on I/O for some period of time,
-then it might make sense to have more JRuby instances than the number of cores. The JVM is smart enough to suspend the thread that is handling those kinds of requests and use the CPUs for other work, assuming there are still JRuby instances available in the pool. In a case like this you might want to set `max-active-instances` to a value higher than the number of CPUs.)
+### Code cache size
 
-At this point you may be wondering, "What's the downside to just setting
-`max-active-instances` to a really high value?" The answer to this question, in
-a nutshell, is "memory usage". This brings us to the other extremely important setting to consider for Puppet Server.
+The JVM keeps compiled code in a code cache, which is separate from the heap. Every JRuby instance adds to it.
 
-### JVM Heap Size
+The JVM doesn't start with a code cache above `2g`, so the code cache also limits how many JRuby instances one server can run.
 
-The JVM's "max heap size" controls the maximum amount of (heap*[[1]](#footnotes)
-memory that the JVM process is allowed to request from the operating system. You
-can set this value via the `-Xmx` command-line argument at JVM startup. (In the
-case of Puppet Server, you'll find this setting in the "defaults" file for Puppet
-Server for your operating system; this will generally be something like
-`/etc/sysconfig/puppetserver` or `/etc/defaults/puppetserver`.)
+If you limit metaspace with `-XX:MaxMetaspaceSize`, that limit might need to grow with the number of JRuby instances as well.
 
-> **Upgrade note:** If you modified the defaults file in Puppet Server 2.4.x or earlier,
-> then lost those modifications or see `Service ':PoolManagerService' not found` warnings
-> after upgrading to Puppet Server 2.5, be aware that the package might have attempted to
-> overwrite the file during the upgrade. See the [Puppet Server 2.5 release
-> notes](https://docs.puppet.com/puppetserver/2.5/release_notes.html) for details.
+### Example
 
-If your application's memory usage approaches this value, the JVM will try to
-get more aggressive with garbage collection to free up memory. In certain
-situations, you may see increased CPU activity related to this garbage collection. If the JVM is unable to recover enough memory to keep the application running
-smoothly, you will eventually encounter an `OutOfMemoryError`, and the process
-will shut down.
+A host with 8 CPU cores and 16 GB of memory can run seven JRuby instances, which need a 4 GB heap and a 1 GB code cache.
 
-For Puppet Server, we also use a JVM argument,
-`-XX:HeapDumpOnOutOfMemoryError`, to cause the JVM to dump an `.hprof` file to
-disk. This is basically a memory snapshot at the point in time where the
-error occurred; it can be loaded into various profiling tools to get a better
-understanding of where the memory was being used.
+In the `jruby-puppet` section of `puppetserver.conf`:
 
-(Note that there is another setting, "min heap size", that is controlled via
-the -Xms setting; [Oracle recommends](http://www.oracle.com/technetwork/java/gc-tuning-5-138395.html#0.0.0.%20Total%20Heap|outline) setting this value to the same value that you use for -Xmx.)
+```hocon
+max-active-instances: 7
+```
 
-The most important factor when determining the max heap size for Puppet Server
-is the value of `max-active-instances`. Each JRuby instance needs to load up
-a copy of the Puppet Ruby code, and then needs some amount of memory overhead
-for all of the garbage that gets generated during a Puppet catalog compilation.
-Also, the memory requirements will vary based on how many Puppet modules you
-have in your module path, how much Hiera data you have, etc. At this time we
-estimate that a reasonable ballpark figure is about 512MB of RAM per JRuby
-instance, but that can vary depending on some characteristics of your Puppet
-codebase. For example, if you have a really high number of modules or a great
-deal of Hiera data, you might find that you need more than 512MB per JRuby
-instance.
+In the defaults file, keeping any other arguments that are already there:
 
-You'll also want to allocate a little extra heap to be used by the rest of the
-things going on in Puppet Server: the web server, etc. So, a good rule of thumb
-might be 512MB + (max-active-instances * 512MB).
+```sh
+JAVA_ARGS="-Xms4g -Xmx4g -XX:ReservedCodeCacheSize=1g"
+```
 
-We're working on some optimizations for really small installations (for testing,
-demos, etc.). Puppet Server should run fine with a value of 1 for
-`max-active-instances` and a heap size of 512MB, and we might be able to improve
-that further in the future.
+### Other settings
 
-### Tying Together `max-active-instances` and Heap Size
+[`multithreaded`](./config_file_puppetserver.html) mode serves all requests from one JRuby instance, which uses less memory. It is experimental and not recommended for production, because OpenVox and many modules aren't thread-safe. [`compile-mode`](./config_file_puppetserver.html) controls whether JRuby compiles Ruby code.
 
-We're still gathering data on what the best default settings are, to try to provide
-an out-of-the-box configuration that works well in most environments. In versions
-prior to 1.0.8 in the 1.x series (compatible with Puppet 3.x), and prior to 2.1.0
-in the 2.x series (compatible with Puppet 4.x), the default
-value is `num-cpus + 2`.  This value will be far too high if you're running on
-a system with a large number of CPU cores.
+`environment_timeout` in `puppet.conf` defaults to `0`, which disables environment caching. For better performance, set it to `unlimited` and [flush the environment cache](./admin-api/v1/environment-cache.html) each time you deploy code. See [`environment_timeout`](/openvox/9.x/environments_creating.html#environment_timeout).
 
-As of Puppet Server 1.0.8 and 2.1.0, if you don't provide an explicit value for this setting,
-we'll default to `num-cpus - 1`, with a minimum value of `1` and a maximum value of
-`4`. The maximum value of `4` is probably too low for production environments
-with beefy hardware and a high number of Puppet agents checking in, but our
-current thinking is that it's better to ship with a default setting that is too
-low and allow you to tune up, than to ship with a default setting that is too
-high and causes you to run into `OutOfMemory` errors. In general,
-it's recommended that you explicitly set this value to something that you think
-is reasonable in your environment. To encourage this, we log a warning
-message at startup if you haven't provided an explicit value.
+## When a server reaches its limits
 
-### Potential JAVA ARGS settings
+### Requests wait for a JRuby instance
 
-If you’re working outside of lab environment, increase `ReservedCodeCache` to `512m` under normal load. If you’re working with 6-12 JRuby instances (or a `max-requests-per-instance` value significantly less than 100k), run with a `ReservedCodeCache` of 1G. Twelve or more JRuby instances in a single server might require 2G or more.
+Every instance is busy. [Applying metrics to improve performance](./puppet_server_metrics_performance.html) shows how to tell whether the server needs more JRuby instances or more compilers.
 
-Similar caveats regarding scaling `ReservedCodeCache` might apply if users are managing `MaxMetaspace`.
+By default the queue has no limit, and a request waits up to 20 minutes for an instance (`borrow-timeout`). To turn requests away when the queue is long, set [`max-queued-requests`](./config_file_puppetserver.html). Once that many requests are waiting, the server answers new agent requests with a 503 response and a `Retry-After` header, and the agents retry after the delay.
 
-## Footnotes
+### The heap fills up
 
-[1] The vast majority of the memory footprint of a JVM process can usually be
-    accounted for by the heap size. However, there is some amount of non-heap
-    memory that will always be used, and for programs that call out to native
-    code at all, there may be a bit more. Generally speaking, the resident
-    memory usage of a JVM process shouldn't exceed the max heap size by more
-    than 256MB or so, but exceeding the max heap size by some amount is normal.
+Garbage collection uses more CPU as the heap fills. If the JVM can't free enough memory, it reports an `OutOfMemoryError` and exits. Increase the heap, or reduce `max-active-instances`.
+
+To find out what used the memory, add these arguments to `JAVA_ARGS`:
+
+```text
+-XX:+HeapDumpOnOutOfMemoryError
+-XX:HeapDumpPath=/var/log/puppetlabs/puppetserver
+```
+
+The JVM then writes an `.hprof` file to that directory, which you can load into a profiler. The path is needed because the service runs in a directory it can't write to. The file can be larger than the heap.
+
+### The code cache fills up
+
+The JVM stops compiling code, and catalog compilation slows down. The JVM logs a warning that ends in `is full. Compiler has been disabled.`, which you can find in the output of `journalctl -u puppetserver`.
+
+To see how full the code cache is, run `jcmd` as the `puppet` user with the service's process ID:
+
+```console
+sudo -u puppet jcmd <PID> Compiler.codecache
+```
+
+On Red Hat family systems, `jcmd` comes with the Java package the server already uses. On Debian and Ubuntu, install the matching `openjdk-<VERSION>-jdk-headless` package.
+
+If a `2g` code cache still fills up, reduce `max-active-instances` and [add compilers](./scaling_puppet_server.html).

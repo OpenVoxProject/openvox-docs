@@ -57,7 +57,7 @@ title: "Configuration: Short list of important settings"
 [puppetserver_config_files]: /openvox-server/latest/configuration.html
 [settings_diffs]: /openvox-server/latest/puppet_conf_setting_diffs.html
 [puppet_admin]: /openvox-server/latest/config_file_puppetserver.html
-[jruby_puppet]: /openvox-server/latest/tuning_guide.html#puppet-server-and-jruby
+[jruby_puppet]: /openvox-server/latest/tuning_guide.html#number-of-jruby-instances
 [jvm_heap_config]: /openvox-server/latest/install_from_packages.html
 [puppetserver_ca]: /openvox-server/latest/puppet_conf_setting_diffs.html
 [service_bootstrap]: /openvox-server/latest/configuration.html#service-bootstrapping
