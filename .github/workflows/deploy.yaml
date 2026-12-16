@@ -62,5 +62,18 @@ jobs:
         with:
           path: ${{ needs.setup.outputs.name }}_${{ inputs.tag }}
 
+      # GitHub can take a while to list an artifact it has just stored
+      # (actions/deploy-pages#451). Re-running the job uploads a second
+      # artifact and fails, so wait and retry inside the same run.
       - name: Deploy to GH Pages
+        id: deploy
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+
+      - name: Wait for the artifact to be listed
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+
+      - name: Retry the deploy
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
