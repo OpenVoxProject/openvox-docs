@@ -119,10 +119,10 @@ This behavior is good for building a cron job that does configuration runs. You 
 
 1. Use the Puppet resource command to set up a cron job.
 
-   This example runs Puppet once an hour:
+   This example runs Puppet once an hour. Each run waits for a random time of up to 60 minutes, so that the nodes don't all check in at once:
 
    ```bash
-   sudo puppet resource cron puppet-agent ensure=present user=root minute=30 command='/opt/puppetlabs/bin/puppet agent --onetime --no-daemonize --splay --splaylimit 60'
+   sudo /opt/puppetlabs/bin/puppet resource cron puppet-agent ensure=present user=root minute=30 command='/opt/puppetlabs/bin/puppet agent --onetime --no-daemonize --splay --splaylimit 60m'
    ```
 
 ### Run OpenVox agent on demand
