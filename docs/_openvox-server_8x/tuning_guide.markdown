@@ -75,7 +75,8 @@ What helps:
 - **Raise `max-active-instances` when you add CPUs to a virtual machine.** The default stops at 4 instances, so a larger machine does no more work until you change it.
 - **Let the server warm up before you judge a change.** After a restart, each instance compiles slowly at first. In a load test, a server with 15 instances took 15 to 20 minutes to reach full speed. For the same reason, restart compilers one at a time.
 - **Cache environments before you add hardware.** Setting [`environment_timeout`](#other-settings) to `unlimited` raised throughput by about 20% in the same test.
-- **Spread out agent runs.** If every node runs the agent from cron at the same minute, the server has to handle all of them at once. Use different start times, or the [`splay` setting](/openvox/8.x/services_agent_unix.html#run-openvox-agent-as-a-cron-job).
+- **Spread out agent runs.** Agents that start together keep checking in together, for example after their service restarts on many nodes at once, or when cron runs them at the same minute. [Count the catalog requests per minute](#requests-wait-for-a-jruby-instance) to see whether this happens on your server.
+  Give each node its own cron minute with [`fqdn_rand`](/openvox/8.x/function.html#fqdn_rand), or use the [`splay` setting](/openvox/8.x/services_agent_unix.html#run-openvox-agent-as-a-cron-job). If you don't need a run every 30 minutes, a longer `runinterval` also reduces the load.
 
 What to avoid:
 
@@ -90,7 +91,16 @@ What to avoid:
 
 Every instance is busy. [Applying metrics to improve performance](./puppet_server_metrics_performance.html) shows how to tell whether the server needs more JRuby instances or more compilers.
 
+Agents that check in at the same time can also cause this. Count the catalog requests per minute in the access log:
+
+```console
+sudo awk '/\/puppet\/v3\/catalog\// {print substr($4, 2, 17)}' /var/log/puppetlabs/puppetserver/puppetserver-access.log | uniq -c
+```
+
+If the counts jump at regular intervals, [spread out the agent runs](#tuning-advice) before you add instances or compilers.
+
 By default the queue has no limit, and a request waits up to 20 minutes for an instance (`borrow-timeout`). To turn requests away when the queue is long, set [`max-queued-requests`](./config_file_puppetserver.html). Once that many requests are waiting, the server answers new agent requests with a 503 response and a `Retry-After` header, and the agents retry after the delay.
+Puppet recommends starting with 12 waiting requests for each JRuby instance, up to 150. For 4 instances, that is `48`.
 
 ### The heap fills up
 
