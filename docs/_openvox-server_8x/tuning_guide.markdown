@@ -64,6 +64,25 @@ JAVA_ARGS="-Xms4g -Xmx4g -XX:ReservedCodeCacheSize=1g -Djruby.logger.class=com.p
 
 `environment_timeout` in `puppet.conf` defaults to `0`, which disables environment caching. For better performance, set it to `unlimited` and [flush the environment cache](./admin-api/v1/environment-cache.html) each time you deploy code. See [`environment_timeout`](/openvox/8.x/environments_creating.html#environment_timeout).
 
+## Tuning advice
+
+The sizes above are starting points. The right values depend on your Puppet code, your catalogs, and how often agents check in, so adjust them to what you see on your own servers.
+
+What helps:
+
+- **Measure before you change anything.** If [requests aren't waiting for a JRuby instance](puppet_server_metrics_performance.html#request-handling-capacity), more instances won't help.
+- **Change one setting at a time.** Compare the server before and after at the same time of day, when the load is similar.
+- **Let the server warm up before you judge a change.** After a restart, each instance compiles slowly at first. In a load test, a server with 15 instances took 15 to 20 minutes to reach full speed. For the same reason, restart compilers one at a time.
+- **Cache environments before you add hardware.** Setting [`environment_timeout`](#other-settings) to `unlimited` raised throughput by about 20% in the same test.
+- **Spread out agent runs.** If every node runs the agent from cron at the same minute, the server has to handle all of them at once. Use different start times, or the [`splay` setting](/openvox/8.x/services_agent_unix.html#run-openvox-agent-as-a-cron-job).
+
+What to avoid:
+
+- **Adding instances to speed up slow catalogs.** More instances compile more catalogs at once, but each catalog takes just as long. Look for the cause in your Puppet code, Hiera data, or OpenVoxDB.
+- **Sizing for the whole host when it runs other services.** If OpenVoxDB or PostgreSQL runs on the same host, leave CPU and memory for them.
+- **Copying another site's numbers.** A limit that suits one site's code and hardware can be wrong for yours. Find out the reason for a number before you use it.
+- **Setting `max-requests-per-instance` without a memory leak to work around.** Each time an instance reaches the limit, the server replaces it with a new one that has to load your code and warm up again.
+
 ## When a server reaches its limits
 
 ### Requests wait for a JRuby instance
