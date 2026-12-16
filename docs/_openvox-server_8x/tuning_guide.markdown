@@ -81,7 +81,6 @@ What to avoid:
 - **Adding instances to speed up slow catalogs.** More instances compile more catalogs at once, but each catalog takes just as long. Look for the cause in your Puppet code, Hiera data, or OpenVoxDB.
 - **Sizing for the whole host when it runs other services.** If OpenVoxDB or PostgreSQL runs on the same host, leave CPU and memory for them.
 - **Copying another site's numbers.** A limit that suits one site's code and hardware can be wrong for yours. Find out the reason for a number before you use it.
-- **Setting `max-requests-per-instance` without a memory leak to work around.** Each time an instance reaches the limit, the server replaces it with a new one that has to load your code and warm up again.
 
 ## When a server reaches its limits
 
