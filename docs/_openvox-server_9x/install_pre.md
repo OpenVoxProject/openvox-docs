@@ -55,9 +55,11 @@ Before installing OpenVox Server:
 
 3. Plan memory allocation.
 
-   OpenVox Server is configured to use 2 GB of RAM by default. Make sure the host
-   has enough available memory. For testing on a VM, you can reduce this to 512 MB
-   after installation — see the [tuning guide](./tuning_guide.html).
+   The packages set a 2 GB JVM heap, and the server needs more memory on top of
+   that. Make sure the host meets the
+   [hardware requirements](/openvox/9.x/system_requirements.html#hardware). For
+   testing on a VM, you can reduce the heap to 512 MB after installation. See the
+   [tuning guide](./tuning_guide.html).
 
 4. Open the required port.
 

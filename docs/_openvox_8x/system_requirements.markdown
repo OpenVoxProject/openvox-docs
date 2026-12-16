@@ -15,8 +15,10 @@ The OpenVox agent service has no particular hardware requirements and can run on
 
 However, the OpenVox server service is fairly resource intensive, and should be installed on a robust dedicated server.
 
-* At a minimum, your OpenVox server should have two processor cores and at least 1 GB of RAM.
-* To comfortably serve at least 1,000 nodes, it should have 2-4 processor cores and at least 4 GB of RAM.
+* At a minimum, your OpenVox server should have two processor cores and 4 GB of RAM. The packages set a 2 GB JVM heap, and the server needs more memory on top of that. On a smaller host, reduce the heap.
+* To comfortably serve about 1,000 nodes, it should have 2-4 processor cores and 8 GB of RAM, with the heap raised to 4 GB.
+
+To change the heap, or to size a larger server, see the [OpenVox Server tuning guide](/openvox-server/8.x/tuning_guide.html).
 
 The demands on the OpenVox server vary widely between deployments. The total needs are affected by the number of agents being served, how frequently those agents check in, how many resources are being managed on each agent, and the complexity of the manifests and modules in use.
 
