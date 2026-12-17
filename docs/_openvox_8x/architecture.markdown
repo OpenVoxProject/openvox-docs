@@ -15,6 +15,9 @@ title: "Overview of OpenVox's architecture"
 [OpenVoxDB]: /openvoxdb/latest/
 [resource]: lang_resources.html
 [OpenVox Server]: /openvox-server/latest/
+[Single Server]: https://voxpupuli.org/docs/arch_single_server/
+[Load Balanced]: https://voxpupuli.org/docs/arch_load_balanced/
+[scaling]: /openvox-server/latest/scaling_puppet_server.html
 
 You can configure systems with OpenVox either in a client-server architecture, using the
 **OpenVox agent** and **OpenVox server** applications, or in a stand-alone architecture, using
@@ -83,6 +86,17 @@ For more information, see:
 * [The OpenVox server's HTTP API][server_http]
 * [The OpenVox server's auth.conf file][auth.conf]
 * [Background reference on SSL and HTTPS.](/docs/background/ssl/)
+
+### Reference architectures
+
+Vox Pupuli describes two ways to set up the agent-server architecture, including OpenVoxDB, code
+deployment from a Git repository, and web interfaces:
+
+* [Single Server][]: all services run on one machine. This suits small to medium infrastructures
+  that rarely change.
+* [Load Balanced][]: several compilers run behind a load balancer. This suits large infrastructures,
+  or ones where nodes come and go often. For the configuration steps, see
+  [Scaling OpenVox Server with compilers][scaling].
 
 ## The stand-alone architecture
 
