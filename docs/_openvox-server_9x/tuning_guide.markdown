@@ -73,8 +73,8 @@ What helps:
 - **Measure before you change anything.** If [requests aren't waiting for a JRuby instance](puppet_server_metrics_performance.html#request-handling-capacity), more instances won't help.
 - **Change one setting at a time.** Compare the server before and after at the same time of day, when the load is similar.
 - **Raise `max-active-instances` when you add CPUs to a virtual machine.** The default stops at 4 instances, so a larger machine does no more work until you change it.
-- **Let the server warm up before you judge a change.** After a restart, each instance compiles slowly at first. In a load test, a server with 15 instances took 15 to 20 minutes to reach full speed. For the same reason, restart compilers one at a time.
-- **Cache environments before you add hardware.** Setting [`environment_timeout`](#other-settings) to `unlimited` raised throughput by about 20% in the same test.
+- **Let the server warm up before you judge a change.** After a restart, each instance compiles slowly at first. In a load test, a server with 15 instances under full load took 15 to 20 minutes to reach full speed. For the same reason, restart compilers one at a time.
+- **Cache environments before you add hardware.** Setting [`environment_timeout`](#other-settings) to `unlimited` raised throughput in the same test.
 - **Spread out agent runs.** Agents that start together keep checking in together, for example after their service restarts on many nodes at once, or when cron runs them at the same minute. [Count the catalog requests per minute](#requests-wait-for-a-jruby-instance) to see whether this happens on your server.
   Give each node its own cron minute with [`fqdn_rand`](/openvox/9.x/function.html#fqdn_rand), or use the [`splay` setting](/openvox/9.x/services_agent_unix.html#run-openvox-agent-as-a-cron-job). If you don't need a run every 30 minutes, a longer `runinterval` also reduces the load.
 
