@@ -6,6 +6,8 @@ title: "OpenVox 8 Release Notes"
 
 This page lists the links to the changes in OpenVox 8 and its patch releases. You can also view [known issues](known_issues.html) in this release.
 
+{% include alert.html type="note" title="Maintenance" content="OpenVox 8 is in maintenance and receives high-priority and security fixes only. [OpenVox 9](/openvox/9.x/release_notes.html) is the current major version. See the [release lifecycle](/openvox/8.x/release_lifecycle.html)." %}
+
 OpenVox's version numbers follows the [Semantic Versioning](https://semver.org/) schema, which splits a version into three segments: Major.Minor.Patch
 
 - Major: must increase for major backward-incompatible changes
