@@ -64,13 +64,43 @@ JAVA_ARGS="-Xms4g -Xmx4g -XX:ReservedCodeCacheSize=1g -Djruby.logger.class=com.p
 
 `environment_timeout` in `puppet.conf` defaults to `0`, which disables environment caching. For better performance, set it to `unlimited` and [flush the environment cache](./admin-api/v1/environment-cache.html) each time you deploy code. See [`environment_timeout`](/openvox/8.x/environments_creating.html#environment_timeout).
 
+## Tuning advice
+
+The sizes above are starting points. The right values depend on your Puppet code, your catalogs, and how often agents check in, so adjust them to what you see on your own servers.
+
+What helps:
+
+- **Measure before you change anything.** If [requests aren't waiting for a JRuby instance](puppet_server_metrics_performance.html#request-handling-capacity), more instances won't help.
+- **Change one setting at a time.** Compare the server before and after at the same time of day, when the load is similar.
+- **Raise `max-active-instances` when you add CPUs to a virtual machine.** The default stops at 4 instances, so a larger machine does no more work until you change it.
+- **Let the server warm up before you judge a change.** After a restart, each instance compiles slowly at first. In a load test, a server with 15 instances under full load took 15 to 20 minutes to reach full speed. For the same reason, restart compilers one at a time.
+- **Cache environments before you add hardware.** Setting [`environment_timeout`](#other-settings) to `unlimited` raised throughput in the same test.
+- **Spread out agent runs.** Agents that start together keep checking in together, for example after their service restarts on many nodes at once, or when cron runs them at the same minute. [Count the catalog requests per minute](#requests-wait-for-a-jruby-instance) to see whether this happens on your server.
+  Give each node its own cron minute with [`fqdn_rand`](/openvox/8.x/function.html#fqdn_rand), or use the [`splay` setting](/openvox/8.x/services_agent_unix.html#run-openvox-agent-as-a-cron-job). If you don't need a run every 30 minutes, a longer `runinterval` also reduces the load.
+
+What to avoid:
+
+- **Adding instances to speed up slow catalogs.** More instances compile more catalogs at once, but each catalog takes just as long. Look for the cause in your Puppet code, Hiera data, or OpenVoxDB.
+- **Sizing for the whole host when it runs other services.** If OpenVoxDB or PostgreSQL runs on the same host, leave CPU and memory for them.
+- **Overcommitting the virtualization host.** OpenVox Server slows down when it has to wait for CPU time or when its memory is swapped out. Reserve memory for the virtual machine.
+- **Copying another site's numbers.** A limit that suits one site's code and hardware can be wrong for yours. Find out the reason for a number before you use it.
+
 ## When a server reaches its limits
 
 ### Requests wait for a JRuby instance
 
 Every instance is busy. [Applying metrics to improve performance](./puppet_server_metrics_performance.html) shows how to tell whether the server needs more JRuby instances or more compilers.
 
+Agents that check in at the same time can also cause this. Count the catalog requests per minute in the access log:
+
+```console
+sudo awk '/\/puppet\/v3\/catalog\// {print substr($4, 2, 17)}' /var/log/puppetlabs/puppetserver/puppetserver-access.log | uniq -c
+```
+
+If the counts jump at regular intervals, [spread out the agent runs](#tuning-advice) before you add instances or compilers.
+
 By default the queue has no limit, and a request waits up to 20 minutes for an instance (`borrow-timeout`). To turn requests away when the queue is long, set [`max-queued-requests`](./config_file_puppetserver.html). Once that many requests are waiting, the server answers new agent requests with a 503 response and a `Retry-After` header, and the agents retry after the delay.
+As a starting point, allow 12 waiting requests for each JRuby instance, up to 150. For 4 instances, that is `48`.
 
 ### The heap fills up
 
