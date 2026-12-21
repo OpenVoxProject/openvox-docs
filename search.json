@@ -6,7 +6,7 @@ permalink: /search.json
 {% assign first = true %}
 {% assign home_page = site.pages | where: "url", "/" | first %}
 {% if home_page %}
-  {% assign excerpt = home_page.content | markdownify | strip_html | strip_newlines | replace: "  ", " " | strip | truncate: 2400, "" %}
+  {% assign excerpt = home_page.content | markdownify | strip_html | normalize_whitespace | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&amp;", "&" %}
   {
     "title": {{ home_page.title | default: site.title | strip_html | strip | jsonify }},
     "url": {{ home_page.url | relative_url | jsonify }},
@@ -18,7 +18,7 @@ permalink: /search.json
 {% for page in static_pages %}
   {% if page.title and page.url and page.url != "/" and page.url != "/search.json" and page.search != false %}
     {% unless first %},{% endunless %}
-    {% assign excerpt = page.content | markdownify | strip_html | strip_newlines | replace: "  ", " " | strip | truncate: 2400, "" %}
+    {% assign excerpt = page.content | markdownify | strip_html | normalize_whitespace | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&amp;", "&" %}
     {
       "title": {{ page.title | strip_html | strip | jsonify }},
       "url": {{ page.url | relative_url | jsonify }},
@@ -27,11 +27,15 @@ permalink: /search.json
     {% assign first = false %}
   {% endif %}
 {% endfor %}
+{% comment %}
+  A doc with a canonical_url (set by _plugins/canonical_latest.rb) is a copy
+  of a /latest/ page, so only the /latest/ copy is indexed.
+{% endcomment %}
 {% assign documents = site.documents | sort: "url" %}
 {% for doc in documents %}
-  {% if doc.output and doc.title and doc.url %}
+  {% if doc.output and doc.title and doc.url and doc.canonical_url == nil %}
     {% unless first %},{% endunless %}
-    {% assign excerpt = doc.content | markdownify | strip_html | strip_newlines | replace: "  ", " " | strip | truncate: 2400, "" %}
+    {% assign excerpt = doc.content | markdownify | strip_html | normalize_whitespace | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&amp;", "&" %}
     {
       "title": {{ doc.title | strip_html | strip | jsonify }},
       "url": {{ doc.url | relative_url | jsonify }},
