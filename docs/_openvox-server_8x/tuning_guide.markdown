@@ -100,7 +100,7 @@ sudo awk '/\/puppet\/v3\/catalog\// {print substr($4, 2, 17)}' /var/log/puppetla
 If the counts jump at regular intervals, [spread out the agent runs](#tuning-advice) before you add instances or compilers.
 
 By default the queue has no limit, and a request waits up to 20 minutes for an instance (`borrow-timeout`). To turn requests away when the queue is long, set [`max-queued-requests`](./config_file_puppetserver.html). Once that many requests are waiting, the server answers new agent requests with a 503 response and a `Retry-After` header, and the agents retry after the delay.
-Puppet recommends starting with 12 waiting requests for each JRuby instance, up to 150. For 4 instances, that is `48`.
+As a starting point, allow 12 waiting requests for each JRuby instance, up to 150. For 4 instances, that is `48`.
 
 ### The heap fills up
 
