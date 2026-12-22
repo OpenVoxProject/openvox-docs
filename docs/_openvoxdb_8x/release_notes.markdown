@@ -6,7 +6,7 @@ canonical: "/openvoxdb/latest/release_notes.html"
 
 # OpenVoxDB 8 Release Notes
 
-{% include alert.html type="note" title="Maintenance" content="OpenVoxDB 8 is in maintenance and receives high-priority and security fixes only. [OpenVoxDB 9](/openvoxdb/9.x/release_notes.html) is the current major version. See the [release lifecycle](/openvox/8.x/release_lifecycle.html)." %}
+{% include alert.html type="note" title="Maintenance" content="OpenVoxDB 8 is in maintenance and receives high-priority and security fixes only. [OpenVoxDB 9](/openvoxdb/9.x/release_notes.html) is the current major version. See the [release lifecycle](/openvox/latest/release_lifecycle.html)." %}
 
 {% include release_notes.html product="OpenVoxDB" %}
 

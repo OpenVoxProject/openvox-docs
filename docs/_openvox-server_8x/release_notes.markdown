@@ -4,7 +4,7 @@ title: "OpenVox Server: Release Notes"
 canonical: "/openvox-server/latest/release_notes.html"
 ---
 
-{% include alert.html type="note" title="Maintenance" content="OpenVox Server 8 is in maintenance and receives high-priority and security fixes only. [OpenVox Server 9](/openvox-server/9.x/release_notes.html) is the current major version. See the [release lifecycle](/openvox/8.x/release_lifecycle.html)." %}
+{% include alert.html type="note" title="Maintenance" content="OpenVox Server 8 is in maintenance and receives high-priority and security fixes only. [OpenVox Server 9](/openvox-server/9.x/release_notes.html) is the current major version. See the [release lifecycle](/openvox/latest/release_lifecycle.html)." %}
 
 {% include release_notes.html product="OpenVox Server" %}
 
