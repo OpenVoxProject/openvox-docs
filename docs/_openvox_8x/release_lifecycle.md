@@ -19,17 +19,9 @@ OpenVox has one current major version at a time. When a new major version ships,
 
 OpenVox 8 receives fixes until at least April 2, 2027, six months after the 9.0.0 release. The project has not set its end-of-life date yet, and [community-triage#110](https://github.com/voxpupuli/community-triage/issues/110) tracks the decision. To move to the current major version, see [Upgrading from OpenVox 8 to OpenVox 9](/openvox/9.x/upgrade_major.html).
 
-## Compatibility between major versions
+For related details, see:
 
-| Major version | Agents its server accepts | `openvox-agent` on server and database hosts | Bundled OpenFact |
-| ------------- | ------------------------- | -------------------------------------------- | ---------------- |
-| 9.x | 7, 8, and 9 | 9.0.0 or newer | [6.x](/openfact/6.x/) |
-| 8.x | 7 and 8 | Older than 9.0.0 | [5.x](/openfact/5.x/) |
-
-A server does not support agents of a newer major version, so upgrade servers before agents. The `openvox-server` and `openvoxdb` packages require an `openvox-agent` package of their own major version on the same host. See [Agent and server version compatibility](system_requirements.html#agent-and-server-version-compatibility).
-
-See [Component versions in recent releases](component_versions.html) for the versions in each release, and [About openvox-agent](about_agent.html) and [OpenVox repositories and packages](openvox_platform.html) for what the packages contain.
-
-## Operating system support
-
-Operating system support is separate from a major version's status. OpenVox stops publishing packages for a platform about 30 days after that platform reaches its end of life, as [System requirements](system_requirements.html#openvox-agent-and-operating-system-support-life-cycles) describes. [Supported platforms](supported_platforms.html) lists the platforms with packages.
+- [Agent and server version compatibility](system_requirements.html#agent-and-server-version-compatibility) for which agent versions each server accepts.
+- [Component versions in recent releases](component_versions.html) for the versions in each release.
+- [About openvox-agent](about_agent.html) and [OpenVox repositories and packages](openvox_platform.html) for what the packages contain.
+- [System requirements](system_requirements.html#openvox-agent-and-operating-system-support-life-cycles) and [Supported platforms](supported_platforms.html) for operating system support, which is separate from a major version's status.
