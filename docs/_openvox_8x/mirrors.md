@@ -86,7 +86,6 @@ Most mirrors carry `apt/`, `yum/`, and `downloads/` with the same layout as
   `sites/apt.voxpupuli.org/`, `sites/yum.voxpupuli.org/`, and
   `sites/downloads.voxpupuli.org/`. Its rsync service is
   `rsync.mirrorservice.org`.
-- NFrance serves `apt/` and `yum/` only.
 - CERN's rsync service is `rsync-linuxsoft.cern.ch::voxpupuli`.
 - OVHcloud uses one anycast address, so requests reach the nearest of the
   [locations listed on mirrors.ovh.net](https://mirrors.ovh.net/). The
@@ -97,7 +96,7 @@ nearest of its six sites, and OVHcloud routes requests to its nearest location
 over anycast, which makes either a reasonable choice for nodes spread across
 several regions.
 
-> **Note:** This table was last checked on 2026-10-05. The OpenVox project does
+> **Note:** This table was last checked on 2026-12-23. The OpenVox project does
 > not operate or monitor these mirrors, and a mirror can fall behind or go
 > offline without notice. Before you depend on a mirror, compare the newest
 > package in a repository directory against the same directory on
