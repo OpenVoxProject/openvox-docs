@@ -75,6 +75,7 @@ The following organizations mirror the OpenVox repositories:
 | [openvox.mirror.liquidtelecom.com/](https://openvox.mirror.liquidtelecom.com/) | Liquid Intelligent Technologies, Nairobi, Kenya | http, https, rsync | Every 6 hours |
 | [linuxsoft.cern.ch/voxpupuli/](https://linuxsoft.cern.ch/voxpupuli/) | CERN, Geneva, Switzerland | http, https, rsync | Twice daily |
 | [openvox.mirrors.ovh.net/](https://openvox.mirrors.ovh.net/) | OVHcloud, Australia, Canada, France, India, Italy, and Singapore | http, https | Daily |
+| [ftp.lysator.liu.se/pub/openvox/](https://ftp.lysator.liu.se/pub/openvox/) | Lysator, Linköping, Sweden | http, https, rsync, ftp | Every 8 hours |
 
 Most mirrors carry `apt/`, `yum/`, and `downloads/` with the same layout as
 `rsync.voxpupuli.org`. The exceptions and other details:
