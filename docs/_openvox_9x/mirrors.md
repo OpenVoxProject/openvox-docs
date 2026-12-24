@@ -69,12 +69,14 @@ The following organizations mirror the OpenVox repositories:
 | --- | --- | --- | --- |
 | [mirror.rackspace.com/openvox/](https://mirror.rackspace.com/openvox/) | Rackspace, six sites worldwide | http, https | Daily |
 | [mirror.grid.uchicago.edu/pub/openvox/](https://mirror.grid.uchicago.edu/pub/openvox/) | University of Chicago, US | http, https, rsync | Every 6 hours |
+| [linorg.usp.br/voxpopuli/](https://linorg.usp.br/voxpopuli/) | University of São Paulo, Brazil | http, https | Daily |
 | [ftp.gwdg.de/pub/linux/openvox/](https://ftp.gwdg.de/pub/linux/openvox/) | GWDG, Germany | http, https, rsync, ftp | Every 12 hours |
 | [www.mirrorservice.org/sites/](https://www.mirrorservice.org/sites/) | University of Kent, UK | http, https, rsync | Four times daily |
 | [openvox.repo.nfrance.com/](https://openvox.repo.nfrance.com/) | NFrance, Toulouse, France | http, https | Not published |
 | [openvox.mirror.liquidtelecom.com/](https://openvox.mirror.liquidtelecom.com/) | Liquid Intelligent Technologies, Nairobi, Kenya | http, https, rsync | Every 6 hours |
 | [linuxsoft.cern.ch/voxpupuli/](https://linuxsoft.cern.ch/voxpupuli/) | CERN, Geneva, Switzerland | http, https, rsync | Twice daily |
 | [openvox.mirrors.ovh.net/](https://openvox.mirrors.ovh.net/) | OVHcloud, Australia, Canada, France, India, Italy, and Singapore | http, https | Daily |
+| [ftp.lysator.liu.se/pub/openvox/](https://ftp.lysator.liu.se/pub/openvox/) | Lysator, Linköping, Sweden | http, https, rsync, ftp | Every 8 hours |
 
 Most mirrors carry `apt/`, `yum/`, and `downloads/` with the same layout as
 `rsync.voxpupuli.org`. The exceptions and other details:
@@ -85,7 +87,6 @@ Most mirrors carry `apt/`, `yum/`, and `downloads/` with the same layout as
   `sites/apt.voxpupuli.org/`, `sites/yum.voxpupuli.org/`, and
   `sites/downloads.voxpupuli.org/`. Its rsync service is
   `rsync.mirrorservice.org`.
-- NFrance serves `apt/` and `yum/` only.
 - CERN's rsync service is `rsync-linuxsoft.cern.ch::voxpupuli`.
 - OVHcloud uses one anycast address, so requests reach the nearest of the
   [locations listed on mirrors.ovh.net](https://mirrors.ovh.net/). The
@@ -96,7 +97,7 @@ nearest of its six sites, and OVHcloud routes requests to its nearest location
 over anycast, which makes either a reasonable choice for nodes spread across
 several regions.
 
-> **Note:** This table was last checked on 2026-10-05. The OpenVox project does
+> **Note:** This table was last checked on 2026-12-23. The OpenVox project does
 > not operate or monitor these mirrors, and a mirror can fall behind or go
 > offline without notice. Before you depend on a mirror, compare the newest
 > package in a repository directory against the same directory on
