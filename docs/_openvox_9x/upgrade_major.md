@@ -7,7 +7,7 @@ OpenVox 9 is a major release, but it does not change the Puppet language. Its fo
 
 This page covers what to check and change before the upgrade. For the package mechanics of the upgrade itself, see [Upgrading OpenVox 9](upgrade_minor.html).
 
-OpenVox 8 stays available in the `openvox8` repositories and receives high-priority and security fixes for at least six months after the 9.0.0 release, so the upgrade does not have to happen on release day. Check the [known issues](known_issues.html) page before you start.
+OpenVox 8 stays available in the `openvox8` repositories and receives high-priority and security fixes for at least six months after the 9.0.0 release (see the [release lifecycle](release_lifecycle.html)), so the upgrade does not have to happen on release day. Check the [known issues](known_issues.html) page before you start.
 
 ## What changes in OpenVox 9
 
