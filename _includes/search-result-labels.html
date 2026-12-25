@@ -1,0 +1,25 @@
+{%- comment -%}
+  Labels each search result with its product and version.
+
+  The theme's search dialog prints only a page's title and a snippet, so the
+  8.x and current copies of a page look the same. These rules match a result's
+  link against each version's URL base in _data/products.yml and add the label
+  after the title; assets/css/custom.css styles it. The current version is
+  indexed under /<product>/latest/, so that base gets the same label. A product
+  with one version shows only its name.
+{%- endcomment -%}
+<style>
+{%- for product_entry in site.data.products -%}
+  {%- assign product_id = product_entry[0] -%}
+  {%- assign product = product_entry[1] -%}
+  {%- assign latest_base = '/' | append: product_id | append: '/latest/' -%}
+  {%- for version in product.versions -%}
+    {%- assign label = product.label -%}
+    {%- if product.versions.size > 1 -%}{%- assign label = label | append: ' ' | append: version.label -%}{%- endif %}
+  .VPSearchResult[href^="{{ version.base }}"] .title::after
+    {%- if version.id == product.latest and version.base != latest_base -%}
+      , .VPSearchResult[href^="{{ latest_base }}"] .title::after
+    {%- endif %} { content: "{{ label }}"; }
+  {%- endfor -%}
+{%- endfor %}
+</style>
