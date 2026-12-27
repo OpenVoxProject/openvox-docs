@@ -28,35 +28,31 @@ flowchart TB
   accTitle: Roles, profiles, and component modules
   accDescr: Node classification assigns one role to a node. The role includes profiles. Profiles declare classes and defined types from component modules, and look up their parameters in Hiera data.
 
-  subgraph all[" "]
-    subgraph classification["Node classification"]
-      roledata["roles/timeserver.yaml<br>classes: role::timeserver"]
-    end
+  subgraph classification["Node classification"]
+    roledata["roles/timeserver.yaml<br>classes: role::timeserver"]
+  end
 
-    subgraph role["Module: role"]
-      r["role::timeserver"]
-    end
+  subgraph role["Module: role"]
+    r["role::timeserver"]
+  end
 
-    subgraph profile["Module: profile"]
-      pbase["profile::base"]
-      ptime["profile::time<br>$servers, $clients"]
-    end
+  subgraph profile["Module: profile"]
+    pbase["profile::base"]
+    ptime["profile::time<br>$servers, $clients"]
+  end
 
-    subgraph components["Component modules"]
-      chrony["puppet/chrony<br>class chrony"]
-    end
+  subgraph components["Component modules"]
+    chrony["puppet/chrony<br>class chrony"]
+  end
 
-    subgraph data["Hiera data"]
-      drole["roles/timeserver.yaml<br>profile::time::servers<br>profile::time::clients"]
-    end
+  subgraph data["Hiera data"]
+    drole["roles/timeserver.yaml<br>profile::time::servers<br>profile::time::clients"]
   end
 
   roledata --> r
   r --> pbase & ptime
   ptime --> chrony
   ptime -.-> drole
-
-  style all fill:#fff,stroke:#ddd
 ```
 
 Solid arrows are declarations. Dashed arrows are data lookups.
