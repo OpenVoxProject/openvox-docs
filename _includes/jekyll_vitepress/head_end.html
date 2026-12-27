@@ -14,20 +14,30 @@
 
 <script type="module">
   import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@{{ site.data.package.dependencies.mermaid }}/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: false });
 
+  // Draw each diagram with the mermaid theme that matches the site's light or
+  // dark mode, and draw it again when the reader switches mode.
   function renderMermaid() {
-    const blocks = document.querySelectorAll('pre > code.language-mermaid');
-    if (blocks.length === 0) return;
-    blocks.forEach((el) => {
-      const div = document.createElement('pre');
-      div.className = 'mermaid';
-      div.textContent = el.textContent;
-      el.parentElement.replaceWith(div);
+    document.querySelectorAll('pre > code.language-mermaid').forEach((el) => {
+      const pre = document.createElement('pre');
+      pre.className = 'mermaid';
+      pre.dataset.source = el.textContent;
+      el.parentElement.replaceWith(pre);
     });
-    mermaid.run();
+
+    const theme = document.documentElement.classList.contains('dark') ? 'dark' : 'default';
+    const stale = [...document.querySelectorAll('pre.mermaid')].filter((pre) => pre.dataset.theme !== theme);
+    if (stale.length === 0) return;
+    stale.forEach((pre) => {
+      pre.dataset.theme = theme;
+      pre.textContent = pre.dataset.source;
+      pre.removeAttribute('data-processed');
+    });
+    mermaid.initialize({ startOnLoad: false, theme });
+    mermaid.run({ nodes: stale });
   }
 
   document.addEventListener('turbo:load', renderMermaid);
   window.addEventListener('load', renderMermaid);
+  new MutationObserver(renderMermaid).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 </script>
