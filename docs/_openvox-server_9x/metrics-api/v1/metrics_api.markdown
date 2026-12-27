@@ -3,11 +3,11 @@ layout: default
 title: "OpenVox Server: Metrics API v1"
 ---
 
-By default, OpenVox Server enables two optional web APIs for
+OpenVox Server has two optional web APIs for
 [Java Management Extension (JMX)](https://docs.oracle.com/javase/tutorial/jmx/index.html)
-metrics, namely [managed beans (MBeans)](https://docs.oracle.com/javase/tutorial/jmx/mbeans/). For the newer Jolokia-based metrics API, see [the `/metrics/v2` documentation](../v2/metrics_api.html).
+metrics, namely [managed beans (MBeans)](https://docs.oracle.com/javase/tutorial/jmx/mbeans/). This page describes the older v1 API, which is disabled by default. For the newer Jolokia-based metrics API, which is enabled by default, see [the `/metrics/v2` documentation](../v2/metrics_api.html).
 
-The metrics v1 API was introduced in Puppet Enterprise 2016.4 and was open sourced afterwards. It is still enabled but is deprecated.
+The metrics v1 API was introduced in Puppet Enterprise 2016.4 and was open sourced afterwards. It is deprecated and disabled by default. To enable it, set the `metrics.metrics-webservice.mbeans.enabled` parameter in `metrics.conf` to `true`.
 
 > **Note:** The metrics described here are returned only when passing the `level=debug` URL parameter, and the structure of the returned data might change, or the endpoint might be removed, in future versions.
 

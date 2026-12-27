@@ -3,8 +3,8 @@ layout: default
 title: "OpenVox Server: Metrics API v2"
 ---
 
-By default, OpenVox Server enables two optional web APIs for [Java Management Extension (JMX)](https://docs.oracle.com/javase/tutorial/jmx/index.html) metrics, namely [managed beans (MBeans)](https://docs.oracle.com/javase/tutorial/jmx/mbeans/).
-For the older metrics API, see [the `/metrics/v1` documentation](../v1/metrics_api.html).
+OpenVox Server has two optional web APIs for [Java Management Extension (JMX)](https://docs.oracle.com/javase/tutorial/jmx/index.html) metrics, namely [managed beans (MBeans)](https://docs.oracle.com/javase/tutorial/jmx/mbeans/). The v2 API on this page is enabled by default.
+For the older metrics API, which is disabled by default, see [the `/metrics/v1` documentation](../v1/metrics_api.html).
 
 ## Jolokia endpoints
 
