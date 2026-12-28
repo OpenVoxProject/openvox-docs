@@ -16,6 +16,8 @@ as a specified user, and runs work on the target. Other transports cover Docker 
 Podman containers, the local machine, network devices through a proxy target,
 and [Choria](choria-transport.html). There is no persistent agent or daemon:
 each run connects, executes, and disconnects.
+The Choria transport is the exception, since it reaches nodes through the
+Choria server and the Choria agents that run on them.
 
 Work is expressed at several levels:
 

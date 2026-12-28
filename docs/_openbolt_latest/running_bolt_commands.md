@@ -77,6 +77,9 @@ Invoke-BoltCommand -Command '@configure.ps1' -Targets servers
 
 > **Note:** In PowerShell, always wrap the file name in single quotes.
 
+On targets that use the [Choria transport](choria-transport.html#run_command),
+a command has a length limit, so run a long one as a script.
+
 ### Read a command from stdin
 
 To read a command from standard input (stdin), pipe the results from another
@@ -243,6 +246,8 @@ To establish connections with remote targets, OpenBolt needs to provide credenti
 to the target. You can provide credentials at the command line or in an
 inventory file, and the credentials you provide might vary based on the
 operating system the target is running.
+Targets that use the [Choria transport](choria-transport.html#options-without-effect)
+take no user or password, and use the Choria client configuration and its certificates instead.
 
 Whether a target is running a Unix-like operating system or Windows, the
 simplest way to specify credentials is to pass the `user` and `password`
@@ -323,6 +328,8 @@ Invoke-BoltCommand -Command 'Get-Location' -Targets windows.example.org -Transpo
 
 OpenBolt can stream output from running commands and scripts on a target, allowing you
 to see what is happening on a target as an action runs.
+Tasks stream their output as well, including any value that a task returns
+under the `_sensitive` key.
 
 To enable streaming from the command line, you can specify the `stream` command-line
 option:
@@ -352,6 +359,9 @@ When streaming is enabled, OpenBolt prints the output to the console in the orde
 receives it. Each line of the output includes the name of the target that
 returned the output and whether it was printed to standard output (`out`) or
 standard error (`err`).
+For targets that use the [Choria transport](choria-transport.html#streamed-output),
+OpenBolt fetches the output at intervals and prints the stdout of a target before its stderr
+each time. An apply prints its output when it has ended.
 
 ```console
 $ bolt command run 'echo stdout && echo stderr 1>&2' -t localhost --stream
@@ -497,6 +507,9 @@ running scripts:
         - .pl
   ```
 
+  For a target that uses another transport, such as `ssh` or [`choria`](choria-transport.html#windows-targets),
+  add the extensions to the section of that transport instead.
+
 ## Run a task
 
 Tasks are single actions that you can execute on a target. They are similar
@@ -627,6 +640,8 @@ Both the `source` and `destination` accept absolute and relative paths. If you
 provide a relative path as the `destination`, OpenBolt will copy the file relative
 to the current working directory on the target. Typically, the current working
 directory for the target is the log-in user's home directory.
+Targets that use the [Choria transport](choria-transport.html#upload--download)
+accept only an absolute `destination`.
 
 _\*nix shell command:_
 
@@ -651,6 +666,8 @@ Both the `source` and `destination` accept absolute and relative paths. If you
 provide a relative path as the `source`, OpenBolt will copy the file relative to the
 current working directory on the target. Typically, the current working
 directory for the target is the log-in user's home directory.
+Targets that use the [Choria transport](choria-transport.html#upload--download)
+accept only an absolute `source`.
 
 _\*nix shell command:_
 
@@ -717,6 +734,9 @@ the path to the manifest file and a list of targets.
 The Puppet Agent package needs to be installed on the target for the manifest
 code to be run. When you apply Puppet manifest code, OpenBolt ensures that the
 Puppet Agent package is installed on the target.
+OpenBolt installs nothing on targets that use the
+[Choria transport](choria-transport.html#apply-apply_prep-and-get_resources),
+which must already have the OpenVox agent and the openbolt_apply Choria agent.
 
 _\*nix shell command:_
 

@@ -142,6 +142,9 @@ To use the PowerShell task helper, include the
   don't have to write an import statement to load the task helper. OpenBolt
   automatically loads the module by adding your task directory to
   `$env:PSModulePath`.
+  On Windows targets that use the [Choria transport](choria-transport.html#windows-targets), this
+  happens only with the `task-agent` option set to `shell`, so with the default bolt_tasks agent,
+  the task has to import the module by its path.
 
 **Metadata:**
 

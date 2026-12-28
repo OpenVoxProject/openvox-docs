@@ -6,6 +6,8 @@ title: Automating Windows targets
 # Automating Windows targets
 
 Here are some common use cases that you can accomplish with OpenBolt on Windows targets.
+The examples use the WinRM transport. OpenBolt also reaches Windows targets
+through the [Choria transport](choria-transport.html#windows-targets).
 
 ## Run a PowerShell script that restarts a service
 
@@ -29,6 +31,8 @@ script to a task and running that.
 >     `RemoteSigned` by default, but Windows client editions such as Windows 11
 >     use `Restricted`, and OpenBolt can't run scripts or tasks on a target
 >     with that policy.
+>     On targets that use the [Choria transport](choria-transport.html#windows-targets), the policy
+>     does not stop tasks that run through the bolt_tasks agent.
 
 The example script, `restart_service.ps1`, performs a common task: restarting a
 service on demand. The process involves these steps:

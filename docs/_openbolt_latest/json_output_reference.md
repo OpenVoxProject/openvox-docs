@@ -89,6 +89,8 @@ This command outputs an object. It uses the following keys:
       The merged output from `stderr` and `stdout`. Output is merged in the
       order that OpenBolt receives it, which may be different from how it was
       output on the target itself.
+      On targets that use the [Choria transport](choria-transport.html#run_command),
+      it is the `stdout` followed by the `stderr`.
 
     - `stderr` (string):
       Output written to `stderr`.
@@ -705,6 +707,8 @@ This command outputs an object. It uses the following keys:
       The merged output from `stderr` and `stdout`. Output is merged in the order
       that OpenBolt receives it, which may be different than the order it was output
       on the target.
+      On targets that use the [Choria transport](choria-transport.html#run_command),
+      it is the `stdout` followed by the `stderr`.
 
     - `stderr` (string):
       Output sent to `stderr`.

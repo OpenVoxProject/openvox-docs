@@ -95,6 +95,9 @@ OpenBolt doesn't know how to tell if it's the right host.
 If you can connect to the host over SSH outside OpenBolt, you can store the SSH host
 key fingerprint with `ssh-keyscan hostname.example.com >> ~/.ssh/known_hosts`.
 
+When the `host-key-check` option is not set, OpenBolt checks host keys strictly, unless the SSH
+configuration that it loads sets `StrictHostKeyChecking no` for the host. In that case, OpenBolt accepts
+a host key that is not in `~/.ssh/known_hosts` and adds it to that file.
 You can disable this check entirely with `--no-host-key-check` on the CLI or the
 `host-key-check: false` option under the `config: ssh` section of [inventory.yaml](inventory_files.html).
 Note that doing so will reduce the security of your SSH connection.
@@ -183,6 +186,12 @@ the following ways:
     winrm:
       ssl: false
   ```
+
+## Targets that use the Choria transport fail
+
+Most errors on targets that use the Choria transport have a kind that starts with `bolt/choria-`. See
+[Troubleshooting](choria-transport.html#troubleshooting) and
+[Limitations](choria-transport.html#limitations) in the Choria transport guide.
 
 ## Puppet log functions are not logging to the console
 

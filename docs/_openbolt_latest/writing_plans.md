@@ -183,6 +183,8 @@ where the name of the parameter is converted to an environment variable prefixed
 with `PT_`. The prefixed environment variable points to the `String`
 representation in `JSON` format of the parameter value. So, the `PT_example_nul`
 environment variable has the value of `null` of type `String`.
+On targets that use the Choria transport, the default bolt_tasks agent does not pass these values as
+JSON. See [Defining parameters in tasks](writing_tasks.html#defining-parameters-in-tasks).
 
 📖 **Related information**  
 
@@ -714,8 +716,11 @@ The methods used to collect facts:
 
 - On `ssh` targets, it runs a Bash script.
 - On `winrm` targets, it runs a PowerShell script.
+- On targets that use the [Choria transport](choria-transport.html#windows-targets),
+  it runs the PowerShell script on Windows nodes and the Bash script on other nodes.
 - On targets with the `puppet-agent` feature, which `apply_prep` sets after it
-  installs the OpenVox agent, it runs Facter.
+  installs the OpenVox agent, or after it gathers facts on a target that is not
+  remote, it runs Facter.
 
 This example collects facts with the facts plan and uses those facts to decide
 which task to run on the targets.

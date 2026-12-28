@@ -28,6 +28,8 @@ the `apply_prep` plan function. See [`apply_prep`](#apply_prep).
 A [plan function](writing_plans.html) that installs the `openvox-agent` package on targets
 if needed and collects facts, including any custom facts found in OpenBolt's module
 path. The OpenVox agent and facts are required for an `apply`.
+On targets that use the [Choria transport](choria-transport.html#apply-apply_prep-and-get_resources),
+`apply_prep` installs nothing.
 
 📖 **Related information**
 
