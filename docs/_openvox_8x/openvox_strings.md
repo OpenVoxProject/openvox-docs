@@ -3,7 +3,7 @@ layout: default
 title: "OpenVox Strings"
 ---
 
-Produce complete, user-friendly module documentation by using Puppet Strings. Strings uses special code comments and the source code to generate documentation for a module's classes, defined types, functions, and resource types and providers.
+Produce complete, user-friendly module documentation by using OpenVox Strings. Strings uses special code comments and the source code to generate documentation for a module's classes, defined types, functions, and resource types and providers.
 
 If you are a module author, add descriptive tags and comments with the code for each element (class, defined type, function) of your module. Strings extracts information from Puppet and Ruby code, such as data types and attribute defaults. Whenever you update code, update your documentation comments at the same time.
 
@@ -19,25 +19,31 @@ Markdown output includes the reference documentation only, and writes the inform
 
 **Related links**:
 
-* [Puppet Strings style guide](./openvox_strings_style.html)
-* [Module README Template](/openvox/latest/modules_documentation.html)
+* [OpenVox Strings style guide](./openvox_strings_style.html)
+* [Module README Template](./modules_documentation.html)
 * [YARD Getting Started Guide](http://www.rubydoc.info/gems/yard/file/docs/GettingStarted.md)
 * [YARD Tags Overview](http://www.rubydoc.info/gems/yard/file/docs/Tags.md)
 
-## Install Puppet Strings
+## Install OpenVox Strings
 
 Requires:
 
-* Ruby 2.1.9 or newer
-* Puppet 4.0 or newer
-* The `yard` Ruby gem
+* Ruby 3.2 or newer
+* OpenVox 8.24 or newer
 
-1. Install the YARD gem by running `gem install yard`
-1. Install the `puppet-strings` gem by running `gem install puppet-strings`
+Install the `openvox-strings` gem into the Ruby installation that runs OpenVox:
 
-## Generating documentation with Puppet Strings
+* If you installed the `openvox-agent` package, use the `gem` command that ships with it:
 
-Generate documentation in HTML, JSON, or Markdown by running Puppet Strings. Strings creates reference documentation based on the code and comments in all Puppet and Ruby source files under the `./manifests/`, `./functions/`, `./lib/`, `./types/`, and `./tasks/` directories.
+  ```console
+  sudo /opt/puppetlabs/puppet/bin/gem install openvox-strings
+  ```
+
+* If you installed the `openvox` gem, run `gem install openvox-strings`.
+
+## Generating documentation with OpenVox Strings
+
+Generate documentation in HTML, JSON, or Markdown by running OpenVox Strings. Strings creates reference documentation based on the code and comments in all Puppet and Ruby source files under the `./manifests/`, `./functions/`, `./lib/`, `./types/`, and `./tasks/` directories.
 
 By default, Strings outputs HTML of the reference information and the module README to the module's `./doc/` directory. You can open and read the generated HTML documentation in any browser.
 
@@ -102,7 +108,7 @@ For details about Strings JSON output, see [Strings JSON schema](https://github.
 
 ## Publish documentation to GitHub Pages
 
-To make your module documentation available on GitHub Pages, generate and publish HTML documentation with the `strings:gh_pages:update` Rake task, available in `puppet-strings/tasks`
+To make your module documentation available on GitHub Pages, generate and publish HTML documentation with the `strings:gh_pages:update` Rake task, available in `openvox-strings/tasks`.
 
 The `strings:gh_pages:update` task performs the following actions:
 
@@ -116,22 +122,22 @@ This task keeps the `gh-pages` branch up to date with the current code and uses 
 
 Before you begin, update your Gemfile and your Rakefile.
 
-1. Add the following to your Gemfile to use `puppet-strings`:
+1. Add the following to your Gemfile to use `openvox-strings`:
 
     ```ruby
-    gem 'puppet-strings'
+    gem 'openvox-strings'
     ```
 
-2. Add the following to your Rakefile to use the `puppet-strings` tasks:
+2. Add the following to your Rakefile to use the `openvox-strings` tasks:
 
     ```ruby
-    require 'puppet-strings/tasks'
+    require 'openvox-strings/tasks'
     ```
 
     Adding this `require` automatically creates the Rake tasks below.
 
 
-To generate Puppet Strings documentation and publish it on [GitHub Pages](https://pages.github.com/), use the `strings:gh_pages:update` task.
+To generate OpenVox Strings documentation and publish it on [GitHub Pages](https://pages.github.com/), use the `strings:gh_pages:update` task.
 
 1. Generate and push your docs by running `strings:gh_pages:update`
 
