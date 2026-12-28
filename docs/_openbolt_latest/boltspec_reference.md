@@ -828,6 +828,13 @@ The `allow_download` function accepts the following modifiers:
   allow_download('/var/log/kern.log').error_with('msg' => 'File not found')
   ```
 
+### `allow_get_resources`
+
+The `allow_get_resources` function stubs the [`get_resources`
+function](plan_functions.html#get_resources). It does not accept parameters or
+modifiers. Using the `allow_get_resources` stub only allows you to invoke the
+`get_resources` function in a plan.
+
 ### `allow_out_message`
 
 The `allow_out_message` function stubs the [`out::message` function](plan_functions.html#outmessage).

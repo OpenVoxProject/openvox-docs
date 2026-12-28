@@ -172,6 +172,8 @@ The following OpenBolt commands include the `--verbose` CLI option:
 - `bolt file upload`
 - `bolt file download`
 - `bolt apply`
+- `bolt lookup`
+- `bolt policy apply`
 
 The following PowerShell cmdlets include the `-Verbose` argument:
 
@@ -182,6 +184,8 @@ The following PowerShell cmdlets include the `-Verbose` argument:
 - `Send-BoltFile`
 - `Receive-BoltFile`
 - `Invoke-BoltApply`
+- `Invoke-BoltLookup`
+- `Invoke-BoltPolicy`
 
 Verbose output is particularly useful for debugging your tasks and plans. If
 you're not sure why something is failing, try running it with `--verbose` to get

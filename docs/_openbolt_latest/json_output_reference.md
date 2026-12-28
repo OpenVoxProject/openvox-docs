@@ -666,6 +666,43 @@ For example:
 }
 ```
 
+## `plugin show`
+
+This command outputs an object. It uses the following keys:
+
+- `modulepath` (array of strings):
+  The project's modulepath.
+
+- `plugins` (object):
+  The available plugins, grouped by hook. Each key is the name of a hook, and
+  each value is an object that maps the name of each plugin that implements the
+  hook to its description.
+
+## `policy apply`
+
+This command outputs the same array of objects as [`apply`](#apply).
+
+## `policy new`
+
+This command outputs an object. It uses the following keys:
+
+- `name` (string):
+  The name of the new policy.
+
+- `path` (string):
+  The path to the file that contains the new policy.
+
+## `policy show`
+
+This command outputs an object. It uses the following keys:
+
+- `modulepath` (array of strings):
+  The project's modulepath.
+
+- `policies` (array of strings):
+  The policy names and glob patterns under the `policies` key in
+  `bolt-project.yaml`.
+
 ## `project init`
 
 This command does not provide JSON output.

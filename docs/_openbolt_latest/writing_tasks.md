@@ -132,7 +132,7 @@ The following table shows task metadata keys, values, and default values.
 | Metadata key | Description | Value | Default |
 |------------|-----------|-----|-------|
 | `"description"` | A description of what the task does. | String | None |
-| `"input_method"` | What input method the task runner uses to pass parameters to the task. | `environment`, `stdin`, `powershell` | `powershell` for `.ps1` tasks. <br> Both `environment` and `stdin` for other tasks. On targets that use the [Choria transport](choria-transport.html#windows-targets), only Windows targets get the `powershell` default. |
+| `"input_method"` | What input method the task runner uses to pass parameters to the task. | `environment`, `stdin`, `both`, `powershell` | `powershell` for `.ps1` tasks. <br> Both `environment` and `stdin` for other tasks. On targets that use the [Choria transport](choria-transport.html#windows-targets), only Windows targets get the `powershell` default. |
 | `"parameters"` | The parameters or input the task accepts listed with a puppet type string and optional description. For more information, see [Adding parameters to metadata](#adding-parameters-to-metadata). | Array of objects describing each parameter | None |
 | `"puppet_task_version"` | The version of the spec used. | Integer | `1` (This is the only valid value.) |
 | `"supports_noop"` | Whether the task supports no-op mode. Required for the task to accept the `--noop` option on the command line. | Boolean | `false` |

@@ -12,8 +12,8 @@ directly to remote targets, so you don't need to install agent software on them.
 ## How it works
 
 OpenBolt usually connects to targets over SSH (the default) or WinRM, authenticates
-as a specified user, and runs work on the target. Other transports cover Docker and
-Podman containers, the local machine, network devices through a proxy target,
+as a specified user, and runs work on the target. Other transports cover Docker,
+Podman, and LXD containers, FreeBSD jails, the local machine, network devices through a proxy target,
 and [Choria](choria-transport.html). There is no persistent agent or daemon:
 each run connects, executes, and disconnects.
 The Choria transport is the exception, since it reaches nodes through the

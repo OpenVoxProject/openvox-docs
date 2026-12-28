@@ -200,6 +200,12 @@ The `apply` function supports the following options:
 - `_noop => true` applies the manifest block in Puppet no-operation mode,
   returning a report of the changes it would make, but takes no action.
 
+- `_puppetdb => <INSTANCE>` names the [OpenVoxDB instance](bolt_connect_puppetdb.html#connecting-to-a-named-openvoxdb-instance)
+  that OpenBolt uses while it compiles the manifest block.
+
+- `_required_modules => <MODULES>` limits the module content that OpenBolt copies to the targets, such as
+  custom facts and types, to `<MODULES>`, a module name or an array of module names.
+
 - `_run_as => <USER>` applies the manifest block as the specified user. (This
   option is for transports that allow a user to run commands under a different
   username.)
