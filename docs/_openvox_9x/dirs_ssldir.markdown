@@ -31,7 +31,7 @@ title: "Directories: SSLdir"
 [certname]: ./configuration.html#certname
 
 
-Puppet stores its certificate infrastructure in the `ssldir` directory. This directory has a similar structure on all Puppet nodes, whether they are agent nodes, OpenVox Server servers, or the certificate authority (CA) master.
+OpenVox stores a node's certificates and keys in the `ssldir` directory. This directory has the same structure on agent nodes and on hosts that run OpenVox Server. The certificate authority (CA) keeps its own files in a separate directory, the [CA directory](#the-ca-directory).
 
 ## Location of the `ssldir` directory
 
@@ -45,38 +45,25 @@ Its location can be configured with the [`ssldir` setting][ssldir]. To see what 
 
 ## What the `ssldir` directory contains
 
-The `ssldir` directory contains Puppet certificates, private keys, certificate signing requests (CSRs), and other cryptographic documents.
+The `ssldir` directory contains certificates, private keys, certificate signing requests (CSRs), and other cryptographic documents.
 
-The `ssldir` directory on Agent nodes and OpenVox Servers contain a private key (`private_keys/<certname>.pem`), a public key (`public_keys/<certname.pem>`), a signed certificate (`certs/<certname>.pem`), a copy of the CA certificate (`certs/ca.pem`), and a copy of the certificate revocation list (CRL) (`crl.pem`).
-They usually also retain a copy of their CSR after submitting it (`certificate_requests/<certname>.pem`). If these files don't exist, they are either generated locally or requested from the CA OpenVox Server.
+The `ssldir` directory on agent nodes and OpenVox Server hosts contains a private key (`private_keys/<certname>.pem`), a signed certificate (`certs/<certname>.pem`), a copy of the CA certificate (`certs/ca.pem`), and a copy of the certificate revocation list (CRL) (`crl.pem`).
+If these files don't exist, they are either generated locally or requested from the CA.
 
-Since agent and master credentials are identified by [certname][], an OpenVox agent process and OpenVox Server process running on the same server can use the same credentials.
+While a node waits for the CA to sign its certificate, its CSR is in `certificate_requests/<certname>.pem`. The agent deletes the CSR after it downloads the certificate.
 
-The `ssldir` directory for the Puppet CA, which runs on the CA OpenVox Server server, contains similar credentials: private and public keys, certificate, master copy of the CRL.
-It also maintains a list of all signed certificates in the deployment, a copy of each signed certificate, and an incrementing serial number for new certificates. All of the CA's data is stored in the `ca` subdirectory, to keep it separated from any general Puppet credentials on the same server.
+Since agent and server credentials are identified by [certname][], an OpenVox agent process and OpenVox Server process running on the same host can use the same credentials.
 
 ## The `ssldir` directory structure
 
-All of the files and directories in the `ssldir` directory have corresponding Puppet settings, which can be used to individually change their locations. However, this is generally not recommended.
+All of the files and directories in the `ssldir` directory have corresponding settings, which can be used to individually change their locations. However, this is generally not recommended.
 
-The permissions mode of the `ssldir` directory should be 0771, and it and every file it contains should be owned by the user that Puppet runs as: root or Administrator on OpenVox agent nodes, and defaulting to `puppet` or `pe-puppet` on an OpenVox Server server. Ownership and permissions in the `ssldir` directory should be managed automatically.
+The permissions mode of the `ssldir` directory should be 0771, and it and every file it contains should be owned by the user that OpenVox runs as: root or Administrator on agent nodes, and `puppet` on an OpenVox Server host. Ownership and permissions in the `ssldir` directory should be managed automatically.
 
 The `ssldir` has the following structure:
 
-* `ca` _(directory)_ --- Contains all files used by Puppet's built-in certificate authority (CA). This directory must exist only on the CA OpenVox Server server. Mode: 0755. Setting: [`cadir`][cadir].
-  * `ca_crl.pem` --- The master copy of the certificate revocation list (CRL) managed by the CA. Mode: 0644. Setting: [`cacrl`][cacrl].
-  * `ca_crt.pem` --- The CA's self-signed certificate. This cannot be used as an OpenVox Server or OpenVox agent certificate; it can only be used to sign certificates. Mode: 0644. Setting: [`cacert`][cacert].
-  * `ca_key.pem` --- The CA's private key. Tied for most security-critical file in the entire Puppet certificate infrastructure. Mode: 0640. Setting: [`cakey`][cakey].
-  * `ca_pub.pem` --- The CA's public key. Mode: 0644. Setting: [`capub`][capub].
-  * `inventory.txt` --- A list of all certificates the CA has signed, along with their serial numbers and validity periods. Mode: 0644. Setting: [`cert_inventory`][cert_inventory].
-  * `private` _(directory)_ --- Contains only one file. Mode: 0750. Setting: `caprivatedir`.
-    * `ca.pass` --- The (randomly generated) password to the CA's private key. Tied for most security-critical file in the entire Puppet certificate infrastructure. Mode: 0640. Setting: `capass`.
-  * `requests` _(directory)_ --- Contains certificate signing requests (CSRs) that were received but have not yet been signed. The CA deletes CSRs from this directory after signing them. Mode: 0755. Setting: [`csrdir`][csrdir].
-    * `<name>.pem` --- Individual CSR files.
-  * `serial` --- A file containing the serial number for the next certificate the CA will sign. This is incremented with each new certificate signed. Mode: 0644. Setting: [`serial`][serial].
-  * `signed` _(directory)_ --- Contains copies of all certificates the CA has signed. Mode: 0755. Setting: [`signeddir`][signeddir].
-    * `<name>.pem` --- Individual signed certificate files.
-* `certificate_requests` _(directory)_ --- Contains any CSRs generated by this node in preparation for submission to the CA. CSRs persist in this directory even after they have been submitted and signed. Mode: 0755. Setting: [`requestdir`][requestdir].
+* `ca` _(symbolic link)_ --- On the CA server only, a link to the [CA directory](#the-ca-directory), kept for backward compatibility.
+* `certificate_requests` _(directory)_ --- Contains the CSR this node generated, until the node downloads its signed certificate. Mode: 0755. Setting: [`requestdir`][requestdir].
   * `<certname>.pem` --- This node's CSR. Mode: 0644. Setting: [`hostcsr`][hostcsr].
 * `certs` _(directory)_ --- Contains any signed certificates present on this node. This includes the node's own certificate, as well as a copy of the CA certificate (for use when validating certificates presented by other nodes). Mode: 0755. Setting: [`certdir`][certdir].
   * `<certname>.pem` --- This node's certificate. Mode: 0644. Setting: [`hostcert`][hostcert].
@@ -89,6 +76,27 @@ The `ssldir` has the following structure:
     only include the node's own private key, although on the CA it might also contain any private keys
     created by the `puppetserver ca generate` command. It will never contain the private key for the CA
     certificate. Mode: 0750. Setting: [`privatekeydir`][privatekeydir].
-  * `<certname>.pem` --- This node's private key. Mode: 0600. Setting: [`hostprivkey`][hostprivkey].
-* `public_keys` _(directory)_ --- Contains any public keys generated by this node in preparation for generating a CSR. Mode: 0755. Setting: [`publickeydir`][publickeydir].
+  * `<certname>.pem` --- This node's private key. Mode: 0640. Setting: [`hostprivkey`][hostprivkey].
+* `public_keys` _(directory)_ --- Contains public keys written by OpenVox Server and the `puppetserver ca` command. The agent does not save its public key. Mode: 0755. Setting: [`publickeydir`][publickeydir].
   * `<certname>.pem` --- This node's public key. Mode: 0644. Setting: [`hostpubkey`][hostpubkey].
+
+## The CA directory
+
+The CA's files are on the CA server only, in the directory named by the [`cadir` setting][cadir]. The default is `/etc/puppetlabs/puppetserver/ca`.
+
+If `$ssldir/ca` exists and is a directory, which was the default location before Puppet 7, `cadir` defaults to that directory instead. To move it to the current location, stop OpenVox Server, run `puppetserver ca migrate`, and start the server again. The command refuses to run while the server is running.
+
+The directory is owned by the `puppet` user and has mode 0750. It has the following structure:
+
+* `ca_crl.pem` --- The CA's copy of the CRL, which it updates when a certificate is revoked. Setting: [`cacrl`][cacrl].
+* `ca_crt.pem` --- The CA certificate. A CA created by `puppetserver ca setup` has two certificates in this file: the intermediate certificate that signs node certificates, then the root certificate. A CA that OpenVox Server creates on its first start has one self-signed certificate. Setting: [`cacert`][cacert].
+* `ca_key.pem` --- The private key of the certificate that signs node certificates. One of the most security-critical files in the deployment. Setting: [`cakey`][cakey].
+* `ca_pub.pem` --- The CA's public key. Setting: [`capub`][capub].
+* `infra_crl.pem`, `infra_inventory.txt`, and `infra_serials` --- Used by the [infrastructure CRL](/openvox-server/latest/infrastructure_crl.html).
+* `inventory.txt` --- A list of all certificates the CA has signed, along with their serial numbers and validity periods. Setting: [`cert_inventory`][cert_inventory].
+* `requests` _(directory)_ --- Contains CSRs that were received but have not yet been signed. The CA deletes CSRs from this directory after signing them. Setting: [`csrdir`][csrdir].
+  * `<name>.pem` --- Individual CSR files.
+* `root_key.pem` --- The private key of the root certificate. Present only when `puppetserver ca setup` created the CA.
+* `serial` --- A file containing the serial number for the next certificate the CA will sign. Setting: [`serial`][serial].
+* `signed` _(directory)_ --- Contains copies of all certificates the CA has signed. Setting: [`signeddir`][signeddir].
+  * `<name>.pem` --- Individual signed certificate files.
