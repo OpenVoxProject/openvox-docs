@@ -109,7 +109,7 @@ function apache::bool2http(Variant[String, Boolean] $arg) >> String {
 
 The return type serves two purposes: documentation, and insurance.
 
-* Puppet Strings can include information about the return value of a function.
+* OpenVox Strings can include information about the return value of a function.
 * If something goes wrong and your function returns the wrong type (like `undef` when a string is expected), it will fail early with an informative error instead of allowing compilation to continue with an incorrect value.
 
 ### The function body

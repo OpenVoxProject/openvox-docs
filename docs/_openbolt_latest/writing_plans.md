@@ -782,7 +782,7 @@ output to provide users with context on how to run the plan.
 
 Unlike tasks, plans do not have a corresponding
 [metadata.json](writing_tasks.html#task-metadata) file. Instead, OpenBolt pulls
-documentation directly from the plan using Puppet Types and [Puppet
+documentation directly from the plan using Puppet Types and [OpenVox
 Strings](/openvox/latest/openvox_strings.html).
 
 ### Plan description
@@ -854,7 +854,7 @@ MODULE:
 
 ### Parameter descriptions
 
-You can add a description for a parameter using the `@param` Puppet Strings
+You can add a description for a parameter using the `@param` OpenVox Strings
 tag in a comment at the top of the plan file. To add a description, begin the
 comment with `@param`, followed by the name of the parameter and the
 parameter's description.
@@ -899,7 +899,7 @@ MODULE:
 As a plan author, you might not want users to run your plan directly or know it exists. This is useful
 for plans that are used by other plans 'under the hood', but aren't designed to be run by a human.
 You can hide plans from `bolt plan show` and `Get-BoltPlan` output by specifying the `# @api
-private` Puppet strings tag. Private plans are still viewable with `bolt plan show <PLAN NAME>` and
+private` OpenVox Strings tag. Private plans are still viewable with `bolt plan show <PLAN NAME>` and
 `Get-BoltPlan -Name <PLAN NAME>`, and can still be run with OpenBolt.
 
 ```puppet

@@ -132,5 +132,5 @@ class profile::time {
   # ...
 ```
 
-Class parameters are usually preferable: they work with tools like Puppet Strings, and they're a well-known place to look for configuration. Calling
+Class parameters are usually preferable: they work with tools like OpenVox Strings, and they're a well-known place to look for configuration. Calling
 `lookup` puts the full key in the profile, where a global search finds it.

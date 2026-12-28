@@ -119,6 +119,6 @@ To make this API reference easier to use, we've split some of its larger topics 
 * [Using special features in implementation methods][implementation]. For the most part, implementation methods are basic
   Ruby. However, there are some special features available for accessing OpenVox variables, working with provided blocks
   of Puppet code, and calling other functions.
-* [Documenting Ruby functions][documenting]. Puppet Strings, a free documentation tool for OpenVox, can extract
+* [Documenting Ruby functions][documenting]. OpenVox Strings, a free documentation tool for OpenVox, can extract
   documentation from functions and display it to your module's users. This page describes how to format your code
   comments to work well with Strings.
