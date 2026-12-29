@@ -40,7 +40,9 @@ via the command line:
 
 Any node managed by Puppet agent will already have all of these, and you can
 reuse them for contacting OpenVoxDB. You can also generate a new cert on the CA
-Puppet Server with the `puppetserver ca generate` command.
+Puppet Server with the `puppetserver ca generate` command. For a certificate
+that renews on a schedule, request it from the host that needs it instead; see
+[Issue and renew a certificate for another name](/openvox-server/latest/certificate_renewal.html#issue-and-renew-a-certificate-for-another-name).
 
 > **Note:** If you have turned on [certificate allowlisting][allowlist], you must
 make sure to authorize the certificate you are using:
