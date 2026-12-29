@@ -3,15 +3,12 @@ layout: default
 title: "OpenVox repositories and packages"
 ---
 
-[downloads_page]: https://voxpupuli.org/openvox/install/
 [apt_repo]: https://apt.voxpupuli.org
 [yum_repo]: https://yum.voxpupuli.org
 [windows_downloads]: https://downloads.voxpupuli.org/windows/openvox8/
 [mac_downloads]: https://downloads.voxpupuli.org/mac/openvox8/
 
 Use the OpenVox repositories to install the package set that matches your platform.
-The public install guide on Vox Pupuli is the best source for current repository
-URLs and package naming conventions: [Installing OpenVox][downloads_page].
 
 ## Repository locations
 
@@ -78,5 +75,4 @@ path is:
 3. Install the OpenVox package that replaces the old Puppet package.
 4. Validate the node before continuing with the rest of your infrastructure.
 
-If you need a step-by-step migration overview, start with the public
-[Installing OpenVox][downloads_page] guide.
+For the full procedure, see [Upgrading from Puppet 7 to OpenVox 8](upgrade_major.html).
