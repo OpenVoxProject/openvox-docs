@@ -14,7 +14,7 @@ Puppet Server's cache directory defaults to `/opt/puppetlabs/server/data/puppets
 
 The cache directory for OpenVox agent and Puppet apply can be found at one of the following locations:
 
-* \*nix Systems: `/var/opt/puppetlabs/puppet/cache`
+* \*nix Systems: `/opt/puppetlabs/puppet/cache`
 * non-root users: `~/.puppetlabs/opt/puppet/cache`
 * Windows: `%PROGRAMDATA%\PuppetLabs\puppet\cache` (usually `C:\Program Data\PuppetLabs\puppet\cache`)
 
@@ -57,19 +57,19 @@ The `vardir` directory has the following default structure. Most of the files an
 * [`facts.d` (`pluginfactdest`)][pluginfactdest]
 * [`lib` (`libdir`)][libdir] (also [plugindest][]) --- Puppet uses this as a cache for plugins (custom facts, types and providers, functions) synced from an OpenVox Server. Do not directly change it. If you delete it, the plugins will be restored on the next Puppet run.
 * [`puppet-module` (`module_working_dir`)][module_working_dir]
-  * `skeleton` (`module_skeleton_dir`)
 * [`reports` (`reportdir`)][reportdir] --- When the `store` report is enabled, an OpenVox Server will store all reports received from agents as YAML files in this directory. These can be easily mined for analysis by an out-of-band process.
-* [`server_data` (`serverdatadir`)][serverdatadir]
+* [`server_data` (`server_datadir`)][serverdatadir]
 * [`state` (`statedir`)][statedir]
   * [`agent_catalog_run.lock` (`agent_catalog_run_lockfile`)][agent_catalog_run_lockfile]
   * [`agent_disabled.lock` (`agent_disabled_lockfile`)][agent_disabled_lockfile]
   * [`classes.txt` (`classfile`)][classfile] --- This file is a favorite for external integration. It lists all of the classes assigned to this agent node.
   * [`graphs` (`graphdir`)][graphdir] --- Agent nodes write a set of `.dot` graph files to this directory when graphing is enabled. These graphs can be used to diagnose problems with catalog application, as well as to visualize the configuration catalog.
-  * [`last_run_summary.yaml` (`lastrunfile`)][lastrunfile]
   * [`last_run_report.yaml` (`lastrunreport`)][lastrunreport]
   * [`resources.txt` (`resourcefile`)][resourcefile]
   * [`state.yaml` (`statefile`)][statefile]
 * [`yaml` (`yamldir`)][yamldir]
+
+The summary of the last run, `last_run_summary.yaml` ([`lastrunfile`][lastrunfile]), is not in the cache directory. The agent writes it to its public directory, which defaults to `/opt/puppetlabs/puppet/public`.
 
 [bucketdir]: ./configuration.html#bucketdir
 [client_datadir]: ./configuration.html#client_datadir

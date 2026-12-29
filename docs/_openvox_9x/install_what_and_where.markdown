@@ -48,17 +48,18 @@ The code directory ([codedir](./dirs_codedir.html)) defaults to:
 
 The cache directory ([vardir](./dirs_vardir.html)) stores dynamic data generated during agent runs:
 
-- **\*nix:** `/var/opt/puppetlabs/puppet/cache/`
+- **\*nix:** `/opt/puppetlabs/puppet/cache/`
 - **Non-root users:** `~/.puppetlabs/opt/puppet/cache/`
 
 Notable contents:
 
 | Path | Description |
 | --- | --- |
-| `state/last_run_summary.yaml` | Summary of the most recent agent run |
 | `state/last_run_report.yaml` | Full report from the most recent agent run |
 | `state/agent_catalog_run.lock` | Lock file present while an agent run is in progress |
 | `facts.d/` | External facts directory |
+
+The summary of the most recent agent run, `last_run_summary.yaml`, is in the public directory, `/opt/puppetlabs/puppet/public/`.
 
 ## Log files
 
