@@ -110,6 +110,6 @@ end
 
 To make this API reference easier to use, we've split some of its larger topics into separate pages. Please read the following pages to learn the remainder of the Ruby functions API:
 
-* [Documenting Ruby functions][documenting]. Puppet Strings, a free documentation tool for OpenVox, can extract
+* [Documenting Ruby functions][documenting]. OpenVox Strings, a free documentation tool for OpenVox, can extract
   documentation from functions and display it to your module's users. This page describes how to format your code
   comments to work well with Strings.

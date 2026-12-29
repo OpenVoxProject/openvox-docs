@@ -4,14 +4,9 @@ title: "OpenVox Strings style guide"
 ---
 
 
-To document your module with Puppet Strings, add descriptive tags and comments for each class, defined type, function, and resource type or provider.
+To document your module with OpenVox Strings, add descriptive tags and comments for each class, defined type, function, and resource type or provider.
 
 Strings uses these tags and comments, along with the structure of the module code, to generate complete reference information for your module. When you update your code, update your documentation comments at the same time.
-
-This style guide applies to:
-
-* Puppet Strings version 2.0 and later
-* Puppet 4 and later
 
 For information about the specific meaning of terms like 'must,' 'must not,' 'required,' 'should,' 'should not,' 'recommend,' 'may,' and 'optional,' see [RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
 
@@ -328,7 +323,7 @@ EOS
 
 ### Puppet tasks and plans
 
-Puppet Strings documents Puppet tasks automatically, taking all information from the task metadata. Document Puppet task plans just as you would a class or defined type, with tags and descriptions in the plan file.
+OpenVox Strings documents Puppet tasks automatically, taking all information from the task metadata. Document Puppet task plans just as you would a class or defined type, with tags and descriptions in the plan file.
 
 List the plan information in the following order:
 

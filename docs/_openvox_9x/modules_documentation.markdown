@@ -16,13 +16,13 @@ title: "Documenting modules"
 Document any module you write, whether your module is for internal use only or for publication on the Puppet Forge.
 Complete, clear documentation helps your module users understand what your module can do and how to use it.
 
-When writing module documentation, base your README on our module README template and use Puppet Strings to generate
+When writing module documentation, base your README on our module README template and use OpenVox Strings to generate
 reference information for your module's classes, defined types, functions, tasks, task plans, and resource types and providers.
 
 Related topics:
 
-* [Puppet Strings][pstrings]: How to generate documentation using Puppet Strings.
-* [Puppet Strings style guide][pstrings_style]: How to format and write code comments for Strings documentation.
+* [OpenVox Strings][pstrings]: How to generate documentation using OpenVox Strings.
+* [OpenVox Strings style guide][pstrings_style]: How to format and write code comments for Strings documentation.
 * [Module fundamentals][fundamentals]: How to use and write Puppet modules.
 * [Installing modules][installing]: How to install pre-built modules from the Puppet Forge.
 * [Publishing modules][publishing]: How to publish your modules to the Puppet Forge.
@@ -38,7 +38,7 @@ In your README, include basic module information and extended usage examples for
 Include reference information as a separate `REFERENCE.md` file in the module's root directory. This file should include a
 complete list of your module's elements: classes, defined types, functions, resource types and providers, Puppet tasks and
 plans, and parameters for each element. If you upload your module to the Forge, this reference information is displayed in a
-Reference tab on the module detail page. To make sure your docs stay current, use Puppet Strings to generate the
+Reference tab on the module detail page. To make sure your docs stay current, use OpenVox Strings to generate the
 `REFERENCE.md` page based on your code and comments.
 
 Strings does not generate information for type aliases or facts. If your module includes these elements, document them in your README.
@@ -190,7 +190,7 @@ In the Development section, tell other users the ground rules for contributing t
 ## Generating Reference documentation with Strings
 
 List reference information --- that is, a complete list of classes, defined types, functions, resource types and providers,
-tasks, and plans --- in a separate `REFERENCE.md` file in the root directory of your module. Use Puppet Strings to generate
+tasks, and plans --- in a separate `REFERENCE.md` file in the root directory of your module. Use OpenVox Strings to generate
 this documentation based on your comments and module code. If you aren't using Strings to generate documentation yet, you can
 create a `REFERENCE.md` file manually.
 
@@ -203,12 +203,12 @@ remains easily accessible to users.
 To transition your module to the `REFERENCE.md` model, add Strings comments to your code for each of your classes, defined
 types, functions, task plans, and resource types and providers. You can create a `REFERENCE.md` file manually, but remember
 that if you generate a `REFERENCE.md` with Strings, it will overwrite any existing `REFERENCE.md` file. For details on adding
-comments to your code, see the [Puppet Strings style guide][pstrings_style]. For instructions on how to install and use
-Strings, see the [Puppet Strings documentation][pstrings].
+comments to your code, see the [OpenVox Strings style guide][pstrings_style]. For instructions on how to install and use
+Strings, see the [OpenVox Strings documentation][pstrings].
 
 ### Manually writing reference information
 
-If you're not yet ready to use Puppet Strings to generate your reference docs, you can manually create a `REFERENCE.md` file
+If you're not yet ready to use OpenVox Strings to generate your reference docs, you can manually create a `REFERENCE.md` file
 listing all of your module's classes, defined types, functions, tasks, task plans, and resource types and providers. This is
 useful if you are in the process of moving your reference documentation into code comments, or if your module contains
 resources that aren't yet supported in Strings.
@@ -219,7 +219,7 @@ root directory of your module.
 
 If you already have a README with an accurate reference section, you can remove that section from your README and paste it into a `REFERENCE.md` file. The formatting isn't vastly different.
 
-> **Important**: If you create a `REFERENCE.md` manually, and then generate Markdown with Puppet Strings, it will overwrite
+> **Important**: If you create a `REFERENCE.md` manually, and then generate Markdown with OpenVox Strings, it will overwrite
 > your `REFERENCE.md` unless you give the files different names. The module detail page on the Forge displays only the
 > `README.md` and `REFERENCE.md` files.
 

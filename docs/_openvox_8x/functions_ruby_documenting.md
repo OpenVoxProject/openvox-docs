@@ -3,11 +3,11 @@ layout: default
 title: "Writing functions in Ruby: Documenting Ruby functions"
 ---
 
-[puppet strings]: https://github.com/voxpupuli/openvox-strings
+[openvox strings]: https://github.com/voxpupuli/openvox-strings
 [overview]: ./functions_ruby_overview.html
 [signatures]: ./functions_ruby_signatures.html
 
-[Puppet Strings][], a free documentation tool for OpenVox, can extract code details and specially-formatted comments to build
+[OpenVox Strings][], a free documentation tool for OpenVox, can extract code details and specially-formatted comments to build
 documentation pages for functions. This page describes the proper formatting to make your comments work well with Strings.
 
 > **Note:** This is one of several pages describing the Ruby functions API. Before reading it, make sure you understand the [overview of this API][overview] and how to [define function signatures][signatures].

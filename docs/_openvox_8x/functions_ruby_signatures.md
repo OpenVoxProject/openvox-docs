@@ -168,7 +168,7 @@ end
 
 The return type serves two purposes: documentation, and insurance.
 
-* Puppet Strings can include information about the return value of a function in generated docs.
+* OpenVox Strings can include information about the return value of a function in generated docs.
 * If something goes wrong and your function returns the wrong type (like `nil` when a string is expected), it will fail
   early with an informative error instead of allowing compilation to continue with an incorrect value.
 
@@ -212,6 +212,6 @@ To make this API reference easier to use, we've split some of its larger topics 
 * [Using special features in implementation methods][implementation]. For the most part, implementation methods are basic
   Ruby. However, there are some special features available for accessing OpenVox variables, working with provided blocks
   of Puppet code, and calling other functions.
-* [Documenting Ruby functions][documenting]. Puppet Strings, a free documentation tool for OpenVox, can extract
+* [Documenting Ruby functions][documenting]. OpenVox Strings, a free documentation tool for OpenVox, can extract
   documentation from functions and display it to your module's users. This page describes how to format your code
   comments to work well with Strings.
