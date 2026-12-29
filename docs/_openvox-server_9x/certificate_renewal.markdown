@@ -3,13 +3,22 @@ layout: default
 title: "Renewing and regenerating certificates"
 ---
 
-Every certificate in an OpenVox deployment has a fixed lifetime. By default, certificates that the running CA signs for agents and compilers are valid for 5 years, while the CA certificate itself is valid for 15 years. When a certificate expires, TLS connections start failing with errors such as `certificate verify failed` or `certificate has expired`, and agent runs stop working.
+Every certificate in an OpenVox deployment has a fixed lifetime. By default, certificates that the running CA signs for agents and compilers are valid for 5 years. The CA certificate itself is valid for 5 or 15 years, depending on how the CA was created.
+When a certificate expires, TLS connections start failing with errors such as `certificate verify failed` or `certificate has expired`, and agent runs stop working.
 
 This page explains how to find out which certificate expired, how to replace an expired host or agent certificate, how to turn on automatic renewal to prevent future expirations, and how to extend an expired CA certificate without reissuing every agent certificate.
 
-> **Note:** Both lifetimes are controlled by the same setting, whose name is misleading. The [`ca_ttl`](/openvox/latest/configuration.html#ca_ttl) setting in `puppet.conf` (default `5y`) controls the lifetime of certificates the CA *signs*, not the CA certificate itself.
-> The CA certificate's 15-year lifetime is a built-in fallback that `puppetserver ca setup` uses when `ca_ttl` is not set in `puppet.conf`; if you set `ca_ttl` before running setup, the CA certificate uses that value instead.
-> The same fallback applies to any certificate the `puppetserver ca` CLI creates while the server is stopped, including the primary server's own certificate, so it can outlive the 5-year agent certificates.
+The CA certificate's lifetime and the contents of `ca_crt.pem` depend on how the CA was created:
+
+| CA created by | `ca_crt.pem` contains | CA certificate lifetime |
+| --- | --- | --- |
+| OpenVox Server, on its first start | One self-signed certificate | `ca_ttl`, 5 years by default |
+| `puppetserver ca setup` | An intermediate certificate and a root certificate | 15 years, or `ca_ttl` if it is set |
+
+A server that was installed and started without running setup has the first kind.
+
+> **Note:** The name of the [`ca_ttl`](/openvox/latest/configuration.html#ca_ttl) setting is misleading: it controls the lifetime of certificates the CA *signs*. A CA that the server generates on first start also takes its own lifetime from it, so the CA certificate and the primary server's own certificate expire within seconds of each other.
+> The 15-year fallback applies to any certificate the `puppetserver ca` CLI creates while the server is stopped, including the primary server's own certificate, so it can outlive the 5-year agent certificates.
 
 ## Find out which certificate expired
 
@@ -27,9 +36,9 @@ openssl x509 -enddate -noout -in "$(puppet config print hostcert)"
 openssl x509 -enddate -noout -in "$(puppet config print localcacert)"
 ```
 
-To inspect a certificate in full (subject, issuer, alt names, and validity), use `openssl x509 -in <cert>.pem -text -noout`. If `ca_crt.pem` contains a bundle of several certificates (the default layout uses an intermediate signing cert plus a root cert), `openssl x509` only shows the first one; use `openssl storeutl -noout -text ca_crt.pem` to print them all.
+To inspect a certificate in full (subject, issuer, alt names, and validity), use `openssl x509 -in <cert>.pem -text -noout`. If `ca_crt.pem` contains more than one certificate, `openssl x509` only shows the first one; use `openssl storeutl -noout -text ca_crt.pem` to print them all. To count them, run `grep -c 'BEGIN CERTIFICATE' ca_crt.pem`.
 
-With default settings, a certificate that expired 5 years after it was issued is a host certificate, and the CA certificate is still valid: the CA is not due to expire until 15 years after it was created.
+Check both dates, and don't assume that a certificate that expired after 5 years is a host certificate. On a CA that the server generated on first start, the CA certificate expires at the same time as the primary server's certificate. In that case, start with [Extend an expired CA certificate](#extend-an-expired-ca-certificate).
 
 ## Regenerate the primary server's certificate
 
@@ -181,9 +190,9 @@ Its `extend_ca_cert` plan re-signs the CA certificate on the primary server (pas
 If you can run OpenBolt against your infrastructure, use the module. The manual procedure below performs the same steps.
 
 > **Warning:** A mistake here can break authentication for the whole deployment. Back up the CA directory (`/etc/puppetlabs/puppetserver/ca`) before you start, and test the procedure in a test environment first if you can.
-> If your CA uses the default intermediate layout, `ca_crt.pem` is a bundle of the signing certificate and the root certificate. The same re-signing technique applies to each certificate in the bundle, but you must re-sign the root with the root's key (`root_key.pem`) and the intermediate with the root as issuer, then rebuild the bundle in the same order.
+> If `puppetserver ca setup` created your CA, `ca_crt.pem` is a bundle of the signing certificate and the root certificate. The same re-signing technique applies to each certificate in the bundle, but you must re-sign the root with the root's key (`root_key.pem`) and the intermediate with the root as issuer, then rebuild the bundle in the same order.
 
-To extend a CA with a single self-signed certificate manually, on the CA server:
+The manual procedure is for a CA with a single self-signed certificate, the kind the server generates on first start. On the CA server:
 
 1. Confirm the CA key matches the CA certificate; the two digests must be identical:
 
