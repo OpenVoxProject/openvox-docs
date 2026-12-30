@@ -137,6 +137,40 @@ If `allow-auto-renewal` is not enabled on the CA, the command does nothing and s
 
 Renewal authenticates with the agent's current certificate, so it only works while that certificate is still valid. It does not work for a certificate that has already expired: use the regeneration procedures above first, then enable auto-renewal.
 
+## Issue and renew a certificate for another name
+
+The `puppet ssl` command can also request and renew a certificate for a name other than the host's certname, for example for a monitoring service that queries the OpenVoxDB API.
+
+1. On the host that needs the certificate, request it. Pass `--ssldir` to keep its files apart from the agent's own; the parent of that directory must already exist:
+
+   ```console
+   mkdir -p /etc/myservice
+   puppet ssl bootstrap --ssldir /etc/myservice/ssl --certname <name>
+   ```
+
+1. If you don't use autosigning, sign the request on the CA server:
+
+   ```console
+   puppetserver ca sign --certname <name>
+   ```
+
+   The certificate is saved under the SSL directory as `certs/<name>.pem` and its key as `private_keys/<name>.pem`, next to the CA certificate (`certs/ca.pem`) and the CRL (`crl.pem`).
+
+1. With [automatic renewal](#turn-on-automatic-renewal) enabled on the CA, run `renew_cert` daily with the same two options, from cron or a systemd timer. Use the full path there, because neither has `/opt/puppetlabs/bin` in its `PATH`:
+
+   ```console
+   /opt/puppetlabs/bin/puppet ssl renew_cert --if-expiring-in 30d \
+     --ssldir /etc/myservice/ssl --certname <name>
+   ```
+
+   Without `--ssldir`, `renew_cert` looks for the key in the default SSL directory and fails. After a renewal, restart or reload the service that uses the certificate unless it rereads the files itself.
+
+Run as root, these commands leave the key readable only by root, or by the `puppet` user and group on a host that has them, and every run puts the owner, group, and mode back, even though it does not rewrite an existing key.
+If the service runs as another user, run both commands as that user instead, with an SSL directory it can write to.
+
+A non-root run does not read the system `puppet.conf`, because its [confdir](/openvox/latest/dirs_confdir.html) is `~/.puppetlabs/etc/puppet`, so add `--server <server>` to both commands.
+Without `--ssldir`, the files go to `~/.puppetlabs/etc/puppet/ssl`, which suits a personal certificate on a workstation.
+
 ## Extend an expired CA certificate
 
 An expired CA certificate does not require rebuilding the CA and reissuing every certificate in the deployment. Because every host certificate was signed by the CA's private key, re-signing the CA certificate with the same key and subject gives it a new validity period while existing host certificates remain valid.
