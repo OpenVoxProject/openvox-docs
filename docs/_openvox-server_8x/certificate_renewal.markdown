@@ -165,7 +165,7 @@ The `puppet ssl` command can also request and renew a certificate for a name oth
 
    Without `--ssldir`, `renew_cert` looks for the key in the default SSL directory and fails. After a renewal, restart or reload the service that uses the certificate unless it rereads the files itself.
 
-Run as root, these commands leave the key readable only by root, or by the `puppet` user and group on a host that has them, and every run puts the owner, group, and mode back.
+Run as root, these commands leave the key readable only by root, or by the `puppet` user and group on a host that has them, and every run puts the owner, group, and mode back, even though it does not rewrite an existing key.
 If the service runs as another user, run both commands as that user instead, with an SSL directory it can write to.
 
 A non-root run does not read the system `puppet.conf`, because its [confdir](/openvox/latest/dirs_confdir.html) is `~/.puppetlabs/etc/puppet`, so add `--server <server>` to both commands.
