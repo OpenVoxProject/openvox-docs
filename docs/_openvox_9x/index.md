@@ -32,4 +32,4 @@ See [Component versions in recent OpenVox releases](component_versions.html) for
 2. Work through [pre-install tasks](install_pre.html)
 3. Install on [Linux](install_linux.html), [Windows](install_windows.html), or [macOS](install_osx.html)
 
-For community help and a list of commercial support partners, see the [support page](https://voxpupuli.org/openvox/support/).
+For community help and a list of commercial support partners, see the [support page](https://openvoxproject.org/get-support.html).

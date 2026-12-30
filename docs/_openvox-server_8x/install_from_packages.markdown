@@ -7,7 +7,6 @@ title: "Install OpenVox Server"
 [tuning]: ./tuning_guide.html
 [install_linux]: /openvox/latest/install_linux.html
 [openvoxdb]: /openvoxdb/latest/install_via_module.html
-[downloads_page]: https://voxpupuli.org/openvox/install/
 
 Install `openvox-server` on the host that will act as the Puppet CA and catalog
 compiler for your infrastructure.
@@ -33,8 +32,8 @@ platform is supported, your Java version is correct, and port 8140 is open.
    sudo rpm -Uvh https://yum.voxpupuli.org/openvox8-release-el-9.noarch.rpm
    ```
 
-   For the full list of supported distributions and release packages, see the
-   [Installing OpenVox][downloads_page] page.
+   For other distributions and versions, see the full list of release packages on
+   the respective repository pages.
 
 2. Install the package.
 

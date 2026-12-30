@@ -30,4 +30,4 @@ For a full description of the service and its internal components, see
 2. [Install OpenVox Server](install_from_packages.html)
 3. [Configure OpenVox Server](configuration.html)
 
-For community help and support resources, see the [Vox Pupuli support page](https://voxpupuli.org/openvox/support/).
+For community help and support resources, see the [support page](https://openvoxproject.org/get-support.html).
