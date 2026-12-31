@@ -16,13 +16,14 @@ title: "Language: Facts and built-in variables"
 [environment_setting]: ./configuration.html#environment
 [certname]: ./configuration.html#certname
 [puppetdb_facts]: /openvoxdb/latest/api/overview.html
-[localscope]: ./lang_scope.html#local-scopes
 [scope]: ./lang_scope.html
 [extensions]: ./ssl_attributes_extensions.html
-[strings]: ./lang_data_string.html
 [datatypes]: ./lang_data.html
-[qualified_var_names]: ./lang_variables.html#accessing-out-of-scope-variables
 [hashaccess]: ./lang_data_hash.html#accessing-values
+[get]: ./function.html#get
+[legacy_facts]: /openfact/latest/core_facts.html#legacy-facts
+[include_legacy_facts]: ./configuration.html#include_legacy_facts
+[upgrade_legacy]: /openvox/8.x/upgrade_major.html#legacy-facts-are-no-longer-sent
 
 Before requesting a [catalog][] (or compiling one with `puppet apply`), Puppet will collect system information with [Facter][]. Puppet receives this information as **facts,** which are **pre-set variables** you can use anywhere in your manifests.
 
@@ -45,63 +46,13 @@ For building other tools, [PuppetDB's API][puppetdb_facts] offers powerful ways 
 
 This version of Puppet supports fact values of [any data type][datatypes]. It will never convert boolean, numeric, or structured facts to strings.
 
-### Handling boolean facts in older Puppet versions
-
-Puppet 3.x sometimes converts all fact values to [strings][] (e.g. `"false"` instead of `false`), depending on the `stringify_facts` setting and the installed Facter version.
-
-If you're writing code that might be used with pre-4.0 versions of Puppet, you'll need to take extra care when dealing with boolean facts like `$is_virtual`, since the string `"false"` is actually true when used as the condition of an [`if` statement.](./lang_conditional.html#if-statements)
-
-To handle this, you can use the `str2bool` function (from [puppetlabs/stdlib](https://forge.puppetlabs.com/puppetlabs/stdlib)) to prevent fake true values:
-
-```puppet
-if str2bool($is_virtual) {
-  ...
-}
-```
-
-This pattern (quote the variable, then pass it to `str2bool`) will work with both stringified facts and full data type support.
-
 ## Accessing facts from Puppet code
 
-There are two ways to access facts from Puppet code:
-
-* Classic `$fact_name` facts
-* The `$facts['fact_name']` hash
-
-### Classic `$fact_name` facts
-
-All facts appear in Puppet as [top-scope variables][topscope]. They can be accessed in manifests as `$fact_name`.
-
-Example, with the osfamily fact:
-
-```puppet
-if $osfamily == 'RedHat' {
-  # ...
-}
-```
-
-**Benefits:** Works in all versions of Puppet.
-
-**Drawbacks:** It's not immediately obvious that you're using a fact --- someone reading your code needs to know which facts exist to guess that you're accessing a special top-scope variable. To get around this, some people use [the `$::fact_name` idiom][qualified_var_names] as a hint, to show that they're accessing a top-scope variable.
-
-> #### Historical Note About `$::`
->
-> Classic facts use the same naming conventions as normal user-set variables, so the value of a fact variable can be overridden in a [local scope][localscope].
->
-> Nowadays, this isn't a problem, because:
->
-> * If a programmer overrides a fact value in a [local scope][localscope], it will only affect code that they control.
-> * Most people don't set tons of variables in [node scope.](./lang_scope.html#node-scope)
->
-> But prior to Puppet 3.0, Puppet's long and unpredictable chains of dynamic parent scopes could create serious problems, where an overridden value would clobber distant code that was trying to access a normal fact. To defend against that, people started using [the `$::fact_name` idiom][qualified_var_names] to always access the top-scope value of a variable.
->
-> Then, when Puppet 2.7 added deprecation warnings about dynamic scope lookup, the code that implemented the warnings had [an annoying bug](http://projects.puppetlabs.com/issues/8174) that could cause _false_ warnings when facts were accessed without a leading `$::`. This made even more people start using it, just to make the warnings go away.
->
-> Since Puppet 3.0, `$::fact` has never been strictly necessary, but some people still use it to alert readers that they're using a top-scope variable, as described above.
+Read facts from the `$facts` hash, for example `$facts['kernel']`. Older code reads the same facts as top-scope variables, such as `$kernel` or `$::kernel`.
 
 ### The `$facts['fact_name']` hash
 
-Facts also appear in a `$facts` hash. They can be accessed in manifests as `$facts['fact_name']`. The variable name `$facts` is reserved, so local scopes cannot re-use it. Structured facts show up as a nested structure inside the `$facts` namespace, and can be accessed using Puppet's normal [hash access syntax][hashaccess].
+Facts are in the `$facts` hash, keyed by fact name. The variable name `$facts` is reserved, so local scopes cannot re-use it. To read a value inside a structured fact, use Puppet's normal [hash access syntax][hashaccess].
 
 Example, with the `os.family` fact:
 
@@ -111,9 +62,23 @@ if $facts['os']['family'] == 'RedHat' {
 }
 ```
 
-**Benefits:** More readable and maintainable code, by making facts visibly distinct from other variables. Eliminates possible confusion if you use a local variable whose name happens to match that of a common fact.
+The dotted names that `facter` prints, such as `os.family`, don't work on the hash directly, because `$facts.os.family` is parsed as a function call. Pass the dotted name to the [`get` function][get] instead: `$facts.get('os.family')`.
 
-**Drawbacks:** Due to ambiguity with function invocation, the dot-separated access syntax that is available at the Facter command line is not available with this variable. However, there is a `fact` function included in the `stdlib` module, that you can read about in [that module's README](https://github.com/puppetlabs/puppetlabs-stdlib#fact).
+### Legacy and structured facts
+
+A structured fact has a hash or array as its value, such as `os` or `networking`. A legacy fact is a flat name kept from older versions of Facter, such as `osfamily` or `ipaddress_eth0`. Most legacy facts repeat a value that is inside a structured fact, here `os.family` and `networking.interfaces.eth0.ip`. The [core facts reference][legacy_facts] lists them.
+
+OpenFact still resolves legacy facts, but since OpenVox 8 they are left out of the facts used to compile a catalog unless [`include_legacy_facts`][include_legacy_facts] is `true`. Code that reads one no longer works: `$osfamily` and `$::osfamily` fail compilation with `Unknown variable`, and `$facts['osfamily']` is `undef` with no error. Use the structured fact instead.
+
+[Legacy facts are no longer sent][upgrade_legacy] in the OpenVox 8 upgrade guide shows how to find and convert these references.
+
+### Facts as top-scope variables
+
+Every fact used for compilation is also a [top-scope variable][topscope], so `$kernel` and `$::kernel` usually have the same value as `$facts['kernel']`. Avoid this form in new code:
+
+* Nothing about `$kernel` shows that it is a fact.
+* It is not always the fact. A node classifier parameter with the same name replaces it, and inside a class a local `$kernel` hides it. Neither affects `$facts['kernel']`.
+* puppet-lint warns about both `$kernel` and `$::kernel` by default.
 
 ### Improving performance by blocking or caching built-in facts
 
