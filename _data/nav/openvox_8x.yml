@@ -5,6 +5,8 @@
     link: "release_notes.html"
   - text: OpenVox known issues
     link: "known_issues.html"
+  - text: Release lifecycle
+    link: "/openvox/latest/release_lifecycle.html"
   - text: System requirements
     link: "system_requirements.html"
   - text: About openvox-agent
