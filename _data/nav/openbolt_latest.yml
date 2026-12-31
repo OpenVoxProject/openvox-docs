@@ -30,6 +30,8 @@
     link: privilege_escalation.html
   - text: Choria transport
     link: choria-transport.html
+  - text: PCP transport
+    link: pcp-transport.html
   - text: Setting up VS Code for OpenBolt
     link: vscode_and_bolt.html
 - text: Running OpenBolt
