@@ -273,7 +273,7 @@ The outcome: existing agents run unchanged, and the hosts you re-enrolled hold c
 
 The host is lost. You have the backup, and the replacement host has the same certname and the same DNS name or IP address the agents use.
 
-1. Install the agent and OpenVox Server packages at the versions `versions.txt` records, following [Install OpenVox Server](install_from_packages.html), up to and including the first start of the service. Do not sign anything or run the agent. The CA and host certificate the server creates on its first start are discarded in the next step.
+1. Install the agent and OpenVox Server packages at the versions `versions.txt` records, following [Install OpenVox Server](install_from_packages.html) up to and including the first start of the service, but skipping the step that creates the CA. Do not sign anything or run the agent. The CA and host certificate the server creates on its first start are discarded in the next step.
 
    Pin the versions when you install, for example `dnf install openvox-agent-9.2.1 openvox-server-9.1.0` or `apt install openvox-agent=9.2.1-1+ubuntu24.04 openvox-server=9.1.0-1+ubuntu24.04`.
 
