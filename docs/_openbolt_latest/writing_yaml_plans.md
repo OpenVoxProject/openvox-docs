@@ -387,7 +387,7 @@ Resources steps support the following keys:
 | `name` | `String` | The name of the variable to save the step result to. | |
 | `noop` | `Boolean` | Whether to run in no-operation mode. If set to true, applies the resources in Puppet no-operation mode, returning a report of the changes it would make while taking no action. | |
 | `resources` | `Array` | An array of resources to apply. | ✓ |
-| `run_as` | `String` | The user to run as when connecting to targets. Only applies to targets using a transport that supports `run-as` configuration. | |
+| `run_as` | `String` | The user to run as when connecting to targets. Only applies to targets using a transport that supports `run-as` configuration. On targets that use the [Choria transport](choria-transport.html#running-as-another-user), this key has no effect, and the resources are applied as the user of the Choria server. | |
 | `targets` | `Array`, `String` | A target or list of targets to run the script on. | ✓ |
 
 Each resource is a YAML map with a type and title, and optionally a `parameters`

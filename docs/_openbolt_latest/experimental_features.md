@@ -913,3 +913,14 @@ To encrypt SSH connections using the unsupported algorithm
 > option to shell out to SSH. See [the net-ssh
 > README](https://github.com/net-ssh/net-ssh/#supported-algorithms) for a list of supported
 > algorithms.
+
+## Other experimental features
+
+* [`sudo-executable`](privilege_escalation.html#sudo-executable) names the executable, such as `dzdo`,
+  that OpenBolt runs in place of `sudo`.
+* [`login-shell`](bolt_transports_reference.html#ssh), an option of the SSH transport, tells OpenBolt
+  which login shell to expect on the target.
+* [`trusted-external-command`](bolt_project_reference.html#trusted-external-command) sets the path to
+  an executable on the OpenBolt controller that produces external trusted facts.
+* The [`puppetdb_command`](plan_functions.html#puppetdb_command) plan function sends a command with a
+  payload to OpenVoxDB.

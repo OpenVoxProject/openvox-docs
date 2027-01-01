@@ -132,7 +132,7 @@ The following table shows task metadata keys, values, and default values.
 | Metadata key | Description | Value | Default |
 |------------|-----------|-----|-------|
 | `"description"` | A description of what the task does. | String | None |
-| `"input_method"` | What input method the task runner uses to pass parameters to the task. | `environment`, `stdin`, `powershell` | `powershell` for `.ps1` tasks. <br> Both `environment` and `stdin` for other tasks. |
+| `"input_method"` | What input method the task runner uses to pass parameters to the task. | `environment`, `stdin`, `both`, `powershell` | `powershell` for `.ps1` tasks. <br> Both `environment` and `stdin` for other tasks. On targets that use the [Choria transport](choria-transport.html#windows-targets), only Windows targets get the `powershell` default. |
 | `"parameters"` | The parameters or input the task accepts listed with a puppet type string and optional description. For more information, see [Adding parameters to metadata](#adding-parameters-to-metadata). | Array of objects describing each parameter | None |
 | `"puppet_task_version"` | The version of the spec used. | Integer | `1` (This is the only valid value.) |
 | `"supports_noop"` | Whether the task supports no-op mode. Required for the task to accept the `--noop` option on the command line. | Boolean | `false` |
@@ -177,6 +177,9 @@ structured input instead, because parameters with undefined values (`nil`,
 `undef`) passed as environment variables have the `String` value `null`. For
 more information, see [Structured input and
 output](#using-structured-input-and-output).
+On targets that use the [Choria transport](choria-transport.html#task-input-and-files), the default
+bolt_tasks agent sets each `PT_` variable to the text of the value, so an undefined value
+becomes an empty string and a value like a non-empty hash does not arrive as JSON.
 
 To add a parameter to your task as an environment variable, pass the argument
 prefixed with the Puppet task prefix `PT_`.
@@ -630,11 +633,14 @@ on the target in order for OpenBolt to use an implementation. You can specify
 additional features for a target using the `set_feature` function in an OpenBolt
 plan, or by adding `features` to your inventory file. OpenBolt chooses the first
 implementation whose requirements are satisfied.
+On targets that use the [Choria transport](choria-transport.html#windows-targets), OpenBolt provides the
+`powershell` feature when the `os.family` fact of the node is `windows`, and the `shell` feature otherwise.
 
 OpenBolt defines the following features by default:
 
-- `puppet-agent`: Present if the target has the OpenVox agent package
-    installed. This feature is automatically added to hosts with the name
+- `puppet-agent`: Present if the inventory or the `set_feature` function sets it. The `apply_prep`
+    function sets it after it installs the OpenVox agent, or after it gathers facts on a target that
+    is not remote. This feature is automatically added to hosts with the name
     `localhost`.
 - `shell`: Present if the target has a POSIX shell.
 - `powershell`: Present if the target has PowerShell.
@@ -855,6 +861,9 @@ available to tasks prefixed with `_installdir`. The task executable itself is
 located in its module location under the `_installdir` as well, so other files
 can be found at `../../mymodule/files/` relative to the location of the task
 executable.
+On targets that use the [Choria transport](choria-transport.html#task-input-and-files), the bolt_tasks
+agent keeps this directory structure, but it sets `_installdir` only in the `PT__installdir` environment
+variable, and only when the task gets its parameters as environment variables.
 
 For example, you can create a task and metadata in a module at
 `~/.puppetlabs/bolt/site-modules/mymodule/tasks/task.{json,rb}`.

@@ -174,6 +174,8 @@ the `apply_prep` function. OpenBolt is configured to use the `openvox_bootstrap`
 plugin, which runs the [`openvox_bootstrap::install` task](https://forge.puppet.com/modules/puppet/openvox_bootstrap), as the
 default Puppet library plugin. However, you can configure OpenBolt to use
 another plugin instead.
+Puppet library plugins do not run for targets that use the
+[Choria transport](choria-transport.html#apply-apply_prep-and-get_resources).
 
 The `openvox_bootstrap` plugin installs the OpenVox 9 agent by default. A Linux
 target that already has an agent keeps it. A Windows target that has an older

@@ -257,6 +257,8 @@ section.
 To avoid merging configuration and data for targets with the same URI, you can
 give the targets different names. In the previous example, you might name the
 targets `ssh_server` and `winrm_server` instead of `server`.
+For targets that use the [Choria transport](choria-transport.html#inventory-setup),
+name each Choria node with only one target.
 
 ## Precedence
 

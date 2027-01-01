@@ -7,6 +7,8 @@ title: Running tasks
 
 OpenBolt can run Puppet tasks on remote targets without requiring any Puppet
 infrastructure.
+Targets that use the [Choria transport](choria-transport.html#prerequisites) need a Choria network
+and, with the default bolt_tasks agent, an OpenVox Server that has the task.
 
 To execute a task, specify the following:
 

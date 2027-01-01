@@ -89,6 +89,8 @@ This command outputs an object. It uses the following keys:
       The merged output from `stderr` and `stdout`. Output is merged in the
       order that OpenBolt receives it, which may be different from how it was
       output on the target itself.
+      On targets that use the [Choria transport](choria-transport.html#run_command),
+      it is the `stdout` followed by the `stderr`.
 
     - `stderr` (string):
       Output written to `stderr`.
@@ -664,6 +666,43 @@ For example:
 }
 ```
 
+## `plugin show`
+
+This command outputs an object. It uses the following keys:
+
+- `modulepath` (array of strings):
+  The project's modulepath.
+
+- `plugins` (object):
+  The available plugins, grouped by hook. Each key is the name of a hook, and
+  each value is an object that maps the name of each plugin that implements the
+  hook to its description.
+
+## `policy apply`
+
+This command outputs the same array of objects as [`apply`](#apply).
+
+## `policy new`
+
+This command outputs an object. It uses the following keys:
+
+- `name` (string):
+  The name of the new policy.
+
+- `path` (string):
+  The path to the file that contains the new policy.
+
+## `policy show`
+
+This command outputs an object. It uses the following keys:
+
+- `modulepath` (array of strings):
+  The project's modulepath.
+
+- `policies` (array of strings):
+  The policy names and glob patterns under the `policies` key in
+  `bolt-project.yaml`.
+
 ## `project init`
 
 This command does not provide JSON output.
@@ -705,6 +744,8 @@ This command outputs an object. It uses the following keys:
       The merged output from `stderr` and `stdout`. Output is merged in the order
       that OpenBolt receives it, which may be different than the order it was output
       on the target.
+      On targets that use the [Choria transport](choria-transport.html#run_command),
+      it is the `stdout` followed by the `stderr`.
 
     - `stderr` (string):
       Output sent to `stderr`.

@@ -270,6 +270,7 @@ documentation.
 | [`apply`](plan_functions.html#apply) | [`allow_apply`](boltspec_reference.html#allow_apply) | - | - |
 | [`apply_prep`](plan_functions.html#apply_prep) | [`allow_apply_prep`](boltspec_reference.html#allow_apply_prep) | - | - |
 | [`download_file`](plan_functions.html#download_file) | [`allow_download`](boltspec_reference.html#allow_download) | [`allow_any_download`](boltspec_reference.html#allow_any_download) | [`expect_download`](boltspec_reference.html#expect_download) |
+| [`get_resources`](plan_functions.html#get_resources) | [`allow_get_resources`](boltspec_reference.html#allow_get_resources) | - | - |
 | [`out::message`](plan_functions.html#outmessage) | [`allow_out_message`](boltspec_reference.html#allow_out_message) | [`allow_any_out_message`](boltspec_reference.html#allow_any_out_message) | [`expect_out_message`](boltspec_reference.html#expect_out_message) |
 | [`out::verbose`](plan_functions.html#outverbose) | [`allow_out_verbose`](boltspec_reference.html#allow_out_verbose) | [`allow_any_out_verbose`](boltspec_reference.html#allow_any_out_verbose) | [`expect_out_verbose`](boltspec_reference.html#expect_out_verbose) |
 | [`run_command`](plan_functions.html#run_command) | [`allow_command`](boltspec_reference.html#allow_command) | [`allow_any_command`](boltspec_reference.html#allow_any_command) | [`expect_command`](boltspec_reference.html#expect_command) |

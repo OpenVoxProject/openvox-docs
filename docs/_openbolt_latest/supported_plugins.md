@@ -46,6 +46,7 @@ when a plan calls the `apply_prep` function.
 | Plugin | Description | Documentation |
 | --- | --- | --- |
 | `openvox_bootstrap` | Install the OpenVox agent on targets when a plan calls `apply_prep`. | [openvox_bootstrap](https://forge.puppet.com/modules/puppet/openvox_bootstrap) |
+| `task` | Run a task that installs the OpenVox agent on targets when a plan calls `apply_prep`. | [task](#task) |
 
 ## Built-in plugins
 
@@ -132,6 +133,7 @@ The following parameters are available to the `puppetdb` plugin:
 | --- | ----------- | ---- | ------- |
 | `query` | **Required.** A string containing a [PQL query](/openvoxdb/latest/api/query/v4/pql.html) or an array containing an [OpenVoxDB AST format query](/openvoxdb/latest/api/query/v4/ast.html). | `String` | None |
 | `target_mapping` | **Required.** A hash of target attributes (`name`, `uri`, `config`) to populate with fact lookup values. | `Hash` | None |
+| `instance` | The name of the [OpenVoxDB instance](bolt_connect_puppetdb.html#connecting-to-a-named-openvoxdb-instance) to query. When unset, the plugin queries the default instance. | `String` | None |
 
 > **Note:** If neither `name` nor `uri` is specified in `target_mapping`, then
 > `uri` is set to `certname`.

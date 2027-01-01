@@ -15,6 +15,9 @@ in a manifest block: classes, custom resource types, and functions. For
 information about what language features aren't supported, see [Manifest block
 limitations](#manifest-block-limitations).
 
+On targets that use the [Choria transport](choria-transport.html#apply-apply_prep-and-get_resources),
+apply blocks, `bolt apply`, `apply_prep`, and `get_resources` run through the openbolt_apply Choria agent.
+
 > 🔩 **Tip:** If you installed OpenBolt as a Ruby Gem, make sure you have installed
   the core modules required to use the `puppet apply` command. These modules are
   listed in the [OpenBolt GitHub
@@ -40,6 +43,9 @@ gathers facts using [facter](/openfact/latest/), making the
 facts available to the manifest block. OpenBolt also identifies targets that do not
 have the OpenVox agent and runs the [`openvox_bootstrap::install`
 task](https://forge.puppet.com/modules/puppet/openvox_bootstrap) to install it.
+On targets that use the [Choria transport](choria-transport.html#apply-apply_prep-and-get_resources),
+OpenBolt installs nothing, so these targets need the OpenVox agent and the openbolt_apply Choria
+agent beforehand.
 
 The task installs the OpenVox 9 agent by default. To install the OpenVox 8 agent
 instead, see [Puppet library plugins](using_plugins.html#puppet-library-plugins).
@@ -170,6 +176,9 @@ command and gathers facts by running
 the manifest block. The `apply_prep` function also identifies the targets that
 do not have the OpenVox agent and runs the [`openvox_bootstrap::install`
 task](https://forge.puppet.com/modules/puppet/openvox_bootstrap) to install it.
+On targets that use the [Choria transport](choria-transport.html#apply-apply_prep-and-get_resources),
+`apply_prep` installs nothing, so these targets need the OpenVox agent and the openbolt_apply Choria
+agent beforehand.
 
 The task installs the OpenVox 9 agent by default. To install the OpenVox 8 agent
 instead, see [Puppet library plugins](using_plugins.html#puppet-library-plugins).
@@ -191,9 +200,17 @@ The `apply` function supports the following options:
 - `_noop => true` applies the manifest block in Puppet no-operation mode,
   returning a report of the changes it would make, but takes no action.
 
+- `_puppetdb => <INSTANCE>` names the [OpenVoxDB instance](bolt_connect_puppetdb.html#connecting-to-a-named-openvoxdb-instance)
+  that OpenBolt uses while it compiles the manifest block.
+
+- `_required_modules => <MODULES>` limits the module content that OpenBolt copies to the targets, such as
+  custom facts and types, to `<MODULES>`, a module name or an array of module names.
+
 - `_run_as => <USER>` applies the manifest block as the specified user. (This
   option is for transports that allow a user to run commands under a different
   username.)
+  On targets that use the [Choria transport](choria-transport.html#running-as-another-user), this option
+  has no effect, and the manifest block is applied as the user of the Choria server.
 
 ```puppet
 # Preview installing docker as root on $targets.
@@ -226,6 +243,8 @@ object](bolt_types_reference.html#resultset)
 that contains an [`ApplyResult`
 object](bolt_types_reference.html#applyresult)
 for each target.
+When some targets of an apply block use the [Choria transport](choria-transport.html#applies-in-a-plan)
+and others do not, the `ResultSet` contains the results of the other targets first.
 
 ```puppet
 $results = apply($targets) { ... }
@@ -293,6 +312,9 @@ host. Concurrency of catalog compilation is controlled by the
 `compile-concurrency` config option. This option is limited to twice the number
 of threads your CPU can run concurrently. Catalog application, on the other
 hand, uses the OpenBolt default thread pool controlled by the `concurrency` option.
+On targets that use the [Choria transport](choria-transport.html#how-targets-run-together), the
+`concurrency` option does not limit how many targets apply their catalogs at the same time, since
+all targets of a batch start their applies together.
 
 ## Using Hiera data in a manifest block
 

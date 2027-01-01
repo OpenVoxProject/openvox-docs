@@ -207,6 +207,9 @@ on targets when plans call [apply_prep](plan_functions.html#apply_prep) or the
 
 The `puppet_library` plugin hook can use one of two plugins: `openvox_bootstrap` or
 `task`.
+The hook does not run for targets that use the
+[Choria transport](choria-transport.html#apply-apply_prep-and-get_resources),
+since OpenBolt installs nothing on them.
 
 - **Type:** Hash
 
