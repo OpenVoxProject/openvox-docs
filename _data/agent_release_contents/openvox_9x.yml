@@ -1,4 +1,8 @@
 ---
+- release: 9.6.0
+  openfact: 6.3.0
+  ruby: 4.0.10
+  openssl: 3.5.10
 - release: 9.5.0
   openfact: 6.2.3
   ruby: 4.0.10

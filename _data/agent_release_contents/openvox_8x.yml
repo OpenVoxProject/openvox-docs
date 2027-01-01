@@ -1,4 +1,9 @@
 ---
+- release: 8.35.0
+  openfact: 5.7.5
+  ruby: 3.2.11
+  openssl: 3.0.22
+  curl: 8.24.0
 - release: 8.34.0
   openfact: 5.7.4
   ruby: 3.2.11
