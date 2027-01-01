@@ -1,4 +1,37 @@
 ---
+- version: 9.6.0
+  date: '2026-12-31'
+  url: https://github.com/OpenVoxProject/openvox/releases/tag/9.6.0
+  type: feature
+  previous: 9.5.0
+  components:
+  - name: libffi
+    from: 3.8.0
+    to: 3.8.3
+  - name: libyaml
+    from: 0.2.5
+    to: 0.2.7
+  - name: minitar
+    from: 1.2.0
+    to: 1.2.1
+  - name: net-ssh
+    from: 7.3.8
+    to: 8.3.0
+  - name: openfact
+    from: 6.2.3
+    to: 6.3.0
+  - name: openssl
+    from: 3.5.9
+    to: 3.5.10
+  - name: puppet
+    from: 9.5.0
+    to: 9.6.0
+  - name: puppet-runtime
+    from: 2026.11.19.1
+    to: 2026.12.21.1
+  - name: rexml
+    from: 3.4.4
+    to: 3.5.1
 - version: 9.5.0
   date: '2026-11-19'
   url: https://github.com/OpenVoxProject/openvox/releases/tag/9.5.0
